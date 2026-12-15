@@ -3,6 +3,16 @@
   const data = window.P4C_DATA || { categories: [], tools: [], workflow: [], changelog: [], faqs: [] }
   const currentPage = document.body.getAttribute("data-page") || "home"
 
+  // URLs limpas (sem .html) quando servido via HTTP/HTTPS (GitHub Pages resolve /download → download.html)
+  if (location.protocol !== "file:" && /\.html$/i.test(location.pathname)) {
+    const cleanPath = location.pathname.replace(/\/index\.html$/i, "/").replace(/\.html$/i, "")
+    try {
+      history.replaceState(null, "", (cleanPath || "/") + location.search + location.hash)
+    } catch {
+      // ignora
+    }
+  }
+
   // =========================================================================
   // 1. Tema Escuro por padrão (Opção B) + alternância suave para Claro
   // =========================================================================
@@ -29,7 +39,7 @@
       const megaItems = data.categories
         .map(
           (c) => `
-          <a class="mega-item" href="ferramentas.html#${c.id}">
+          <a class="mega-item" href="/ferramentas#${c.id}">
             <span class="mega-dot ${c.colorClass}"></span>
             <span>
               <strong>${c.label}</strong>
@@ -41,7 +51,7 @@
 
       headerHost.innerHTML = `
         <div class="announce-bar">
-          <a href="${cfg.announcementHref || "download.html"}">
+          <a href="${cfg.announcementHref || "/download"}">
             <span class="announce-pill">Windows</span>
             <span>${cfg.announcementText || "P4C para Windows · 14 dias grátis para testar"}</span>
             <span aria-hidden="true">→</span>
@@ -49,7 +59,7 @@
         </div>
         <header class="site-header">
           <div class="header-shell">
-            <a href="index.html" class="brand-link" aria-label="P4C — Página inicial">
+            <a href="/" class="brand-link" aria-label="P4C — Página inicial">
               <img src="./assets/Logomark.png" alt="P4C" class="brand-logo brand-logo-dark" />
               <img src="./assets/Logomark-tema-claro.png" alt="P4C" class="brand-logo brand-logo-light" />
             </a>
@@ -63,31 +73,31 @@
                   ${megaItems}
                   <div class="mega-footer">
                     <span>13 ferramentas integradas rodando no seu PC</span>
-                    <a href="ferramentas.html">Ver catálogo completo →</a>
+                    <a href="/ferramentas">Ver catálogo completo →</a>
                   </div>
                 </div>
               </div>
-              <a class="nav-link ${currentPage === "precos" ? "is-active" : ""}" href="precos.html">Preços</a>
-              <a class="nav-link ${currentPage === "requisitos" ? "is-active" : ""}" href="requisitos.html">Meu PC roda?</a>
-              <a class="nav-link ${currentPage === "novidades" ? "is-active" : ""}" href="novidades.html">Novidades</a>
-              <a class="nav-link ${currentPage === "ajuda" ? "is-active" : ""}" href="ajuda.html">Ajuda</a>
+              <a class="nav-link ${currentPage === "precos" ? "is-active" : ""}" href="/precos">Preços</a>
+              <a class="nav-link ${currentPage === "requisitos" ? "is-active" : ""}" href="/requisitos">Meu PC roda?</a>
+              <a class="nav-link ${currentPage === "novidades" ? "is-active" : ""}" href="/novidades">Novidades</a>
+              <a class="nav-link ${currentPage === "ajuda" ? "is-active" : ""}" href="/ajuda">Ajuda</a>
             </nav>
 
             <div class="header-actions">
               <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Alternar tema">☀</button>
-              <a href="download.html" class="btn btn-primary">Baixar para Windows</a>
+              <a href="/download" class="btn btn-primary">Baixar para Windows</a>
               <button id="mobile-menu-btn" class="btn btn-icon mobile-toggle" type="button" aria-label="Abrir menu">☰</button>
             </div>
           </div>
 
           <nav id="mobile-drawer" class="mobile-drawer" aria-label="Menu mobile">
-            <a href="index.html" class="${currentPage === "home" ? "is-active" : ""}">Início</a>
-            <a href="ferramentas.html" class="${currentPage === "ferramentas" ? "is-active" : ""}">Ferramentas (13)</a>
-            <a href="precos.html" class="${currentPage === "precos" ? "is-active" : ""}">Preços</a>
-            <a href="requisitos.html" class="${currentPage === "requisitos" ? "is-active" : ""}">Requisitos · Meu PC roda?</a>
-            <a href="novidades.html" class="${currentPage === "novidades" ? "is-active" : ""}">Novidades</a>
-            <a href="ajuda.html" class="${currentPage === "ajuda" ? "is-active" : ""}">Ajuda</a>
-            <a href="download.html" class="btn btn-primary" style="margin-top:8px">Baixar para Windows</a>
+            <a href="/" class="${currentPage === "home" ? "is-active" : ""}">Início</a>
+            <a href="/ferramentas" class="${currentPage === "ferramentas" ? "is-active" : ""}">Ferramentas (13)</a>
+            <a href="/precos" class="${currentPage === "precos" ? "is-active" : ""}">Preços</a>
+            <a href="/requisitos" class="${currentPage === "requisitos" ? "is-active" : ""}">Requisitos · Meu PC roda?</a>
+            <a href="/novidades" class="${currentPage === "novidades" ? "is-active" : ""}">Novidades</a>
+            <a href="/ajuda" class="${currentPage === "ajuda" ? "is-active" : ""}">Ajuda</a>
+            <a href="/download" class="btn btn-primary" style="margin-top:8px">Baixar para Windows</a>
           </nav>
         </header>
       `
@@ -131,7 +141,7 @@
           <div class="container">
             <div class="footer-grid">
               <div>
-                <a href="index.html" class="brand-link" style="margin-bottom:12px">
+                <a href="/" class="brand-link" style="margin-bottom:12px">
                   <img src="./assets/Logomark.png" alt="P4C" class="brand-logo brand-logo-dark" style="height:22px" />
                   <img src="./assets/Logomark-tema-claro.png" alt="P4C" class="brand-logo brand-logo-light" style="height:22px" />
                 </a>
@@ -144,28 +154,28 @@
               <div class="footer-col">
                 <h4>Produto</h4>
                 <ul>
-                  <li><a href="ferramentas.html">Ferramentas (13)</a></li>
-                  <li><a href="download.html">Download Windows</a></li>
-                  <li><a href="precos.html">Planos e preços</a></li>
-                  <li><a href="novidades.html">Novidades</a></li>
+                  <li><a href="/ferramentas">Ferramentas (13)</a></li>
+                  <li><a href="/download">Download Windows</a></li>
+                  <li><a href="/precos">Planos e preços</a></li>
+                  <li><a href="/novidades">Novidades</a></li>
                 </ul>
               </div>
 
               <div class="footer-col">
                 <h4>Recursos</h4>
                 <ul>
-                  <li><a href="requisitos.html">Simulador "Meu PC roda?"</a></li>
-                  <li><a href="ajuda.html#primeiros-passos">Primeiros passos</a></li>
-                  <li><a href="ajuda.html#faq">Perguntas frequentes</a></li>
-                  <li><a href="download.html#atualizacoes">Atualização e segurança</a></li>
+                  <li><a href="/requisitos">Simulador "Meu PC roda?"</a></li>
+                  <li><a href="/ajuda#primeiros-passos">Primeiros passos</a></li>
+                  <li><a href="/ajuda#faq">Perguntas frequentes</a></li>
+                  <li><a href="/download#atualizacoes">Atualização e segurança</a></li>
                 </ul>
               </div>
 
               <div class="footer-col">
                 <h4>Conta e suporte</h4>
                 <ul>
-                  <li><a href="ajuda.html#assinatura">Gerenciar assinatura</a></li>
-                  <li><a href="precos.html#garantia">Reembolso em 7 dias</a></li>
+                  <li><a href="/ajuda#assinatura">Gerenciar assinatura</a></li>
+                  <li><a href="/precos#garantia">Reembolso em 7 dias</a></li>
                   <li><a href="mailto:${email}">${email}</a></li>
                 </ul>
               </div>
@@ -173,8 +183,8 @@
               <div class="footer-col">
                 <h4>Legal</h4>
                 <ul>
-                  <li><a href="termos.html">Termos de Uso</a></li>
-                  <li><a href="privacidade.html">Política de Privacidade</a></li>
+                  <li><a href="/termos">Termos de Uso</a></li>
+                  <li><a href="/privacidade">Política de Privacidade</a></li>
                 </ul>
               </div>
             </div>
@@ -214,7 +224,7 @@
         btn.setAttribute("download", "")
         btn.removeAttribute("data-pending")
       } else {
-        btn.setAttribute("href", "download.html#status-instalador")
+        btn.setAttribute("href", "/download#status-instalador")
         btn.setAttribute("data-pending", "true")
       }
     })
@@ -244,12 +254,13 @@
           if (!rel) return
           const exe = (rel.assets || []).find((a) => /\.exe$/i.test(a.name || ""))
           const ver = String(rel.tag_name || "").replace(/^v/i, "") || fallbackVer
+          const digestSha = String(exe?.digest || "").replace(/^sha256:/i, "")
           const shaMatch = String(rel.body || "").match(/\b[a-f0-9]{64}\b/i)
           applyReleaseInfo({
             url: exe?.browser_download_url || rel.html_url,
             version: ver,
             sizeText: exe?.size ? `${formatMb(exe.size)} · Windows 64-bit` : "Windows 10/11 (64-bit)",
-            sha256: shaMatch ? shaMatch[0] : cfg.installerSha256,
+            sha256: digestSha || (shaMatch ? shaMatch[0] : cfg.installerSha256),
           })
         })
         .catch(() => {})
@@ -348,7 +359,7 @@
             <p style="margin:0 auto 20px;max-width:520px;color:var(--fg-muted);font-size:0.92rem">
               Salve seu vídeo curto (30 a 60s, MP4) em <span class="mono">site/media/</span> e mude <span class="mono">"introVideo": true</span> em <span class="mono">site/media/manifest.json</span>. Este botão e o palco da capa passam a tocar o vídeo automaticamente.
             </p>
-            <a href="download.html" class="btn btn-primary">Ir para a página de Download</a>
+            <a href="/download" class="btn btn-primary">Ir para a página de Download</a>
           </div>`
       }
       videoModal.classList.add("is-open")

@@ -16,7 +16,7 @@ window.P4C_SITE_CONFIG = {
   fallbackVersion: "0.6.4",
   releaseDate: "14/12/2026",
   announcementText: "P4C para Windows · 14 dias grátis para testar, sem cartão de crédito",
-  announcementHref: "download.html",
+  announcementHref: "/download",
 
   // Contato e suporte oficial
   supportEmail: "p4c.suporte@gmail.com",
