@@ -232,20 +232,18 @@
 
   const initDownloads = () => {
     const fallbackVer = cfg.fallbackVersion || "0.6.4"
-    if (cfg.directDownloadUrl) {
-      applyReleaseInfo({
-        url: cfg.directDownloadUrl,
-        version: fallbackVer,
-        sizeText: cfg.installerSizeText || "Windows 10/11 (64-bit)",
-        sha256: cfg.installerSha256,
-      })
-    } else if (cfg.githubOwner && cfg.githubRepo) {
-      applyReleaseInfo({
-        url: `https://github.com/${cfg.githubOwner}/${cfg.githubRepo}/releases/latest`,
-        version: fallbackVer,
-        sizeText: "Windows 10/11 (64-bit)",
-        sha256: cfg.installerSha256,
-      })
+    const fallbackUrl =
+      cfg.directDownloadUrl ||
+      (cfg.githubOwner && cfg.githubRepo ? `https://github.com/${cfg.githubOwner}/${cfg.githubRepo}/releases/latest` : "")
+
+    applyReleaseInfo({
+      url: fallbackUrl,
+      version: fallbackVer,
+      sizeText: cfg.installerSizeText || "Windows 10/11 (64-bit)",
+      sha256: cfg.installerSha256,
+    })
+
+    if (cfg.githubOwner && cfg.githubRepo) {
       fetch(`https://api.github.com/repos/${cfg.githubOwner}/${cfg.githubRepo}/releases/latest`, {
         headers: { Accept: "application/vnd.github+json" },
       })
@@ -257,15 +255,13 @@
           const digestSha = String(exe?.digest || "").replace(/^sha256:/i, "")
           const shaMatch = String(rel.body || "").match(/\b[a-f0-9]{64}\b/i)
           applyReleaseInfo({
-            url: exe?.browser_download_url || rel.html_url,
+            url: exe?.browser_download_url || fallbackUrl || rel.html_url,
             version: ver,
-            sizeText: exe?.size ? `${formatMb(exe.size)} · Windows 64-bit` : "Windows 10/11 (64-bit)",
+            sizeText: exe?.size ? `${formatMb(exe.size)} · Windows 64-bit` : cfg.installerSizeText || "Windows 10/11 (64-bit)",
             sha256: digestSha || (shaMatch ? shaMatch[0] : cfg.installerSha256),
           })
         })
         .catch(() => {})
-    } else {
-      applyReleaseInfo({ url: "", version: fallbackVer, sizeText: cfg.installerSizeText || "Windows 10/11 (64-bit)", sha256: cfg.installerSha256 })
     }
 
     document.querySelectorAll("[data-direct-download]").forEach((btn) => {

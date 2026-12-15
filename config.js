@@ -7,10 +7,10 @@ window.P4C_SITE_CONFIG = {
   githubOwner: "DevZank",
   githubRepo: "p4c-releases",
 
-  // Opcional: link direto para um instalador .exe (se preferir não usar GitHub Releases)
-  directDownloadUrl: "",
+  // Link direto de reserva para o .exe (garante download imediato sem abrir a página do GitHub)
+  directDownloadUrl: "https://github.com/DevZank/p4c-releases/releases/download/v0.6.4/P4C-Setup-0.6.4.exe",
   installerSha256: "",
-  installerSizeText: "Windows 10/11 (64-bit)",
+  installerSizeText: "307 MB · Windows 64-bit",
 
   // Versão de referência exibida antes de conectar o GitHub Releases
   fallbackVersion: "0.6.4",
