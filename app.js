@@ -724,19 +724,27 @@
     const state = { gpu: "none", ram: 8, disk: "ssd" }
 
     const verdictFor = (tool) => {
-      if (tool.simKey === "cpu-fast") return { cls: "fast", text: "Roda rápido no seu PC" }
+      if (tool.simKey === "cpu-fast") {
+        return state.gpu === "amd8"
+          ? { cls: "fast", text: "Rápido (acelerado via AMD AMF)" }
+          : { cls: "fast", text: "Roda rápido no seu PC" }
+      }
       if (tool.simKey === "whisper") {
-        return state.gpu === "none" ? { cls: "cpu", text: "Roda no processador" } : { cls: "fast", text: "Muito rápido (GPU NVIDIA)" }
+        if (state.gpu === "nvidia4" || state.gpu === "nvidia8") return { cls: "fast", text: "Muito rápido (GPU NVIDIA)" }
+        return { cls: "cpu", text: "Roda no processador" }
       }
       if (tool.simKey === "audio-ai") {
-        return state.gpu === "none" ? { cls: "cpu", text: "Roda na CPU (mais lento)" } : { cls: "fast", text: "Acelerado na NVIDIA" }
+        if (state.gpu === "nvidia4" || state.gpu === "nvidia8") return { cls: "fast", text: "Acelerado na NVIDIA" }
+        return { cls: "cpu", text: "Roda no processador" }
       }
       if (tool.simKey === "llm-light") {
+        if (state.gpu === "amd8") return { cls: "fast", text: "Acelerado na AMD (Ollama Vulkan/ROCm)" }
         return state.gpu === "nvidia8" || state.ram >= 16
           ? { cls: "fast", text: "Local fluido (Ollama)" }
           : { cls: "cpu", text: "Local leve ou sua chave API" }
       }
       if (tool.simKey === "llm-heavy") {
+        if (state.gpu === "amd8" && state.ram >= 16) return { cls: "fast", text: "Acelerado na AMD (Ollama Vulkan/ROCm)" }
         if (state.ram >= 16 && state.gpu === "nvidia8") return { cls: "fast", text: "Local completo (16 GB + GPU)" }
         if (state.ram >= 16) return { cls: "cpu", text: "Local no processador (16 GB)" }
         return { cls: "api", text: "Recomendado usar chave API (8 GB)" }
@@ -744,12 +752,12 @@
       if (tool.simKey === "voice-clone") {
         if (state.gpu === "nvidia8") return { cls: "fast", text: "Clonagem local rápida (GPU)" }
         if (state.gpu === "nvidia4") return { cls: "cpu", text: "Local moderado / API opcional" }
-        return { cls: "api", text: "CPU lento · melhor com chave API" }
+        return { cls: "api", text: "CPU (mais lento) ou chave API" }
       }
       if (tool.simKey === "images-local") {
         return state.gpu === "nvidia8"
           ? { cls: "fast", text: "ComfyUI + SDXL local liberado" }
-          : { cls: "api", text: "Use via sua chave API (local pede 8 GB+)" }
+          : { cls: "api", text: "Use via chave API (SDXL local pede NVIDIA 8 GB+)" }
       }
       return { cls: "cpu", text: "Compatível" }
     }
@@ -779,12 +787,17 @@
           summaryTitle.textContent = "Excelente! Seu PC libera 100% do modo local com aceleração."
           summaryDesc.textContent = "Todas as 13 ferramentas rodam localmente, incluindo imagens SDXL, clonagem de voz e modelos maiores."
           summaryDisk.textContent = "Espaço sugerido: ~25 GB livres (instalando tudo)"
+        } else if (state.gpu === "amd8") {
+          summaryTitle.textContent = `Ótimo suporte com AMD Radeon: ${fastCount} ferramentas aceleradas na GPU.`
+          summaryDesc.textContent =
+            "Sua AMD acelera os modelos de texto com IA no Ollama (Vulkan/ROCm) e a renderização de vídeo (AMD AMF). Whisper e áudio rodam normalmente no processador; para imagens SDXL, basta usar chave de API."
+          summaryDisk.textContent = "Espaço sugerido: ~12 a 16 GB livres"
         } else if (state.gpu !== "none") {
           summaryTitle.textContent = `Ótimo desempenho: ${fastCount} de 13 ferramentas aceleradas na GPU.`
           summaryDesc.textContent = "Legendas, áudio e isolamento ficam muito rápidos. Para imagens ou modelos pesados, você pode usar sua chave de API."
           summaryDisk.textContent = "Espaço sugerido: ~12 GB livres"
         } else {
-          summaryTitle.textContent = "Seu PC roda o P4C sem placa NVIDIA!"
+          summaryTitle.textContent = "Seu PC roda o P4C sem placa dedicada!"
           summaryDesc.textContent =
             "Edição de silêncios, legendas, censura, narração, transcrição e tratamento de áudio funcionam no processador. Para imagens e modelos pesados, basta usar sua própria chave de API."
           summaryDisk.textContent = "Espaço sugerido: ~6 a 10 GB livres"
