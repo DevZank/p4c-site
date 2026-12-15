@@ -176,7 +176,7 @@
                 <ul>
                   <li><a href="/ajuda#assinatura">Gerenciar assinatura</a></li>
                   <li><a href="/precos#garantia">Reembolso em 7 dias</a></li>
-                  <li><a href="mailto:${email}">${email}</a></li>
+                  <li><button type="button" class="footer-copy-link" data-copy-literal="${email}" title="Clique para copiar o e-mail de suporte">${email}</button></li>
                 </ul>
               </div>
 
@@ -277,7 +277,7 @@
       })
     })
 
-    document.querySelectorAll("[data-copy-text]").forEach((btn) => {
+    document.querySelectorAll("[data-copy-text], [data-copy-literal]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const targetId = btn.getAttribute("data-copy-text")
         const text = targetId ? document.getElementById(targetId)?.textContent?.trim() : btn.getAttribute("data-copy-literal")
@@ -839,4 +839,16 @@
       )
       .join("")
   }
+
+  // Garante rolagem correta para âncoras (#faq, #assinatura, #garantia, etc.) após montar o cabeçalho/conteúdo
+  const scrollToHash = () => {
+    const id = location.hash.replace(/^#/, "")
+    if (!id) return
+    const target = document.getElementById(id)
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" })
+  }
+  if (location.hash) {
+    requestAnimationFrame(() => setTimeout(scrollToHash, 40))
+  }
+  window.addEventListener("hashchange", scrollToHash)
 })()

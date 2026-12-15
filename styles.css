@@ -1861,3 +1861,22 @@ html.light .app-mock.respect-theme {
     padding: 64px 0;
   }
 }
+
+[id] {
+  scroll-margin-top: 96px;
+}
+
+.footer-copy-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--fg-muted);
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.16s ease;
+}
+
+.footer-copy-link:hover {
+  color: var(--fg);
+}
