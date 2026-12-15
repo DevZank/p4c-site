@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>P4C — Estúdio de vídeo com IA no seu computador</title>
+    <meta
+      name="description"
+      content="Edite vídeos, remova silêncios, gere legendas, trate áudio, isole vozes, escreva roteiros e clone voz direto no seu PC Windows. 14 dias grátis, com ou sem NVIDIA."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="home">
+    <div id="site-header-mount"></div>
+
+    <main>
+      <!-- =================================================================
+           HERO — Screen Studio + Linear + Raycast
+           ================================================================= -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-inner">
+            <div class="hero-app-icon" aria-hidden="true">
+              <img src="./assets/Logo.png" alt="" />
+            </div>
+
+            <div class="eyebrow eyebrow-pill">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>App desktop para Windows · Processamento 100% local</span>
+            </div>
+
+            <h1 class="display-h1">
+              Edite, crie e finalize vídeos
+              <span class="tone-muted">direto no seu computador.</span>
+            </h1>
+
+            <p class="lead">
+              13 ferramentas de edição, áudio, voz e IA num único aplicativo para Windows.
+              Seus arquivos nunca sobem para a nuvem — e funciona com ou sem placa NVIDIA.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="download.html" class="btn btn-primary btn-lg">
+                <span>Baixar para Windows</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <button id="open-intro-video" type="button" class="btn btn-secondary btn-lg">
+                <span aria-hidden="true">▶</span>
+                <span>Assistir demonstração</span>
+              </button>
+            </div>
+
+            <div class="hero-micro mono">
+              <span data-release-version>Versão 0.6.4</span>
+              <span>·</span>
+              <span data-release-size>Windows 10/11 (64-bit)</span>
+              <span>·</span>
+              <span>14 dias grátis sem cartão</span>
+            </div>
+          </div>
+
+          <!-- Palco do Aplicativo (detecta automaticamente intro-p4c.mp4 e tela-*.png em site/media/) -->
+          <div class="stage-wrap">
+            <div class="stage-frame">
+              <div class="stage-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+
+                <div class="stage-tabs" role="tablist" aria-label="Telas do aplicativo P4C">
+                  <button type="button" class="stage-tab is-active" data-stage-tab="inicio">Tela inicial</button>
+                  <button type="button" class="stage-tab" data-stage-tab="edicao">Edição em ação</button>
+                  <button type="button" class="stage-tab" data-stage-tab="computador">Seu computador</button>
+                  <button type="button" class="stage-tab" data-stage-tab="video" hidden>Vídeo (demo)</button>
+                </div>
+
+                <span class="mono" style="font-size:0.74rem;color:var(--success)">● Motor local pronto</span>
+              </div>
+
+              <div class="stage-screen">
+                <!-- Aba 1: Tela inicial real do P4C Studio -->
+                <div data-stage-panel="inicio" id="slot-screen-inicio">
+                  <img
+                    src="./media/tela-inicio-escuro.png"
+                    alt="Tela inicial real do P4C Studio no Windows"
+                    style="width:100%;height:auto;display:block"
+                  />
+                </div>
+
+                <!-- Aba 2: Ferramenta real aberta no P4C -->
+                <div data-stage-panel="edicao" id="slot-screen-ferramenta" hidden>
+                  <img
+                    src="./media/tela-ferramenta.png"
+                    alt="Ferramenta Remover silêncios real do P4C"
+                    style="width:100%;height:auto;display:block"
+                  />
+                </div>
+
+                <!-- Aba 3: Configurações → Computador real do P4C -->
+                <div data-stage-panel="computador" id="slot-screen-computador" hidden>
+                  <img
+                    src="./media/tela-computador.png"
+                    alt="Tela real de Configurações e Computador do P4C"
+                    style="width:100%;height:auto;display:block"
+                  />
+                </div>
+
+                <!-- Aba 4: Vídeo (exibida automaticamente quando site/media/intro-p4c.mp4 for ativado no manifest.json) -->
+                <div data-stage-panel="video" id="hero-video-container" class="stage-video-slot" hidden></div>
+              </div>
+
+              <div class="stage-overlay-cta">
+                <span>Quer saber o desempenho exato na sua máquina antes de baixar?</span>
+                <a href="requisitos.html" style="color:var(--brand-strong);font-weight:600">Testar no simulador "Meu PC roda?" →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           3 PILARES DE CONFIANÇA
+           ================================================================= -->
+      <section class="section" style="padding-top:16px;padding-bottom:72px">
+        <div class="container">
+          <div class="pillars-grid">
+            <div class="pillar-card">
+              <span class="pillar-kicker mono">01 · PRIVACIDADE REAL</span>
+              <h3>Seus vídeos nunca saem do PC</h3>
+              <p>Zero upload de arquivos brutos para servidores de terceiros, zero fila de renderização e funcionamento offline por até 72 horas.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-kicker mono">02 · QUALQUER WINDOWS</span>
+              <h3>Funciona com ou sem placa NVIDIA</h3>
+              <p>Roda no processador em notebooks e PCs comuns, e ativa aceleração CUDA automaticamente quando detecta placa NVIDIA.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-kicker mono">03 · ZERO COMPLEXIDADE</span>
+              <h3>Sem Python, sem terminal</h3>
+              <p>Você baixa o instalador e instala cada motor de IA sob demanda em 1 clique, com barra de progresso e retomada de download.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           COMPARADOR DE ÁUDIO ANTES × DEPOIS — Inspirado no Screen Studio
+           ================================================================= -->
+      <section class="section section-bordered">
+        <div class="container">
+          <div id="audio-showcase" class="audio-showcase">
+            <span class="eyebrow" style="color:#ff8c57">OUÇA A DIFERENÇA ANTES DE BAIXAR</span>
+            <h2 class="display-h2" style="color:#ffffff;margin-bottom:28px">
+              Voz limpa e separada,<br />
+              <span style="color:#9a9aa3">processada no seu PC.</span>
+            </h2>
+
+            <div class="audio-ring-wrap">
+              <div class="audio-ring" aria-hidden="true"></div>
+              <button id="audio-play-btn" class="audio-play-btn" type="button" aria-label="Reproduzir demonstração de áudio">▶</button>
+            </div>
+
+            <div class="audio-segmented" role="tablist" aria-label="Modo de comparação de áudio">
+              <button type="button" class="audio-mode-btn is-active" data-audio-mode="original">Áudio original</button>
+              <button type="button" class="audio-mode-btn" data-audio-mode="tratado">Tratamento de áudio</button>
+              <button type="button" class="audio-mode-btn" data-audio-mode="isolado">Voz isolada</button>
+            </div>
+
+            <p id="audio-caption" class="audio-caption">
+              Microfone original da gravação — com ruído de ventilador, eco da sala e vozes misturadas.
+            </p>
+            <p id="audio-subnote" class="audio-subnote">
+              Prévia sonora ilustrativa · coloque seus MP3 reais em <span class="mono">site/media/</span> para tocar suas gravações originais e tratadas.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           FLUXO COMPLETO EM 4 ETAPAS — Inspirado no Descript
+           ================================================================= -->
+      <section class="section section-bordered">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">FLUXO DE PRODUÇÃO</span>
+            <h2 class="display-h2">
+              Do assunto em alta ao vídeo pronto.
+              <span class="tone-muted">Sem pular entre cinco assinaturas.</span>
+            </h2>
+          </div>
+
+          <div class="workflow-pills" role="tablist" aria-label="Etapas de produção no P4C">
+            <button type="button" class="workflow-pill is-active" data-workflow="planejar"><span class="mono">01</span> Planejar</button>
+            <button type="button" class="workflow-pill" data-workflow="produzir"><span class="mono">02</span> Produzir</button>
+            <button type="button" class="workflow-pill" data-workflow="editar"><span class="mono">03</span> Editar</button>
+            <button type="button" class="workflow-pill" data-workflow="publicar"><span class="mono">04</span> Publicar</button>
+          </div>
+
+          <div class="workflow-stage">
+            <div>
+              <span id="wf-step" class="workflow-step-num mono">ETAPA 01 · PLANEJAR</span>
+              <h3 id="wf-title">Descubra o tema e escreva o roteiro sem travar</h3>
+              <p id="wf-desc"></p>
+              <div id="wf-tags" class="tag-list"></div>
+              <div id="wf-metric" class="mono" style="font-size:0.8rem;color:var(--brand-strong)"></div>
+            </div>
+            <div id="wf-visual" class="workflow-visual"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           BENTO GRID DE ENGENHARIA & CONFIANÇA — Inspirado no Linear & ElevenLabs
+           ================================================================= -->
+      <section class="section section-bordered">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">FEITO PARA RODAR DE VERDADE</span>
+            <h2 class="display-h2">
+              Arquitetura de software sério.
+              <span class="tone-muted">Construído para não te deixar na mão no meio de um vídeo.</span>
+            </h2>
+          </div>
+
+          <div class="bento-grid">
+            <div class="bento-card span-7">
+              <div>
+                <h3>Atualizações por partes com volta automática</h3>
+                <p>Quando sai uma melhoria, o P4C baixa apenas o que mudou (telas, app ou motor), confere a assinatura Ed25519 e — se algo não abrir direito — volta sozinho para a versão anterior sem tocar nos seus trabalhos.</p>
+              </div>
+              <div class="bento-ui">
+                <div class="bento-row"><span>Assinatura criptográfica do canal</span><span class="pill-ok">Ed25519 + SHA-256</span></div>
+                <div class="bento-row"><span>Recuperação automática se falhar</span><span class="pill-ok">Rollback ativo</span></div>
+                <div class="bento-row"><span>Seus projetos e biblioteca local</span><span class="pill-brand">100% preservados</span></div>
+              </div>
+            </div>
+
+            <div class="bento-card span-5">
+              <div>
+                <h3>Suas chaves de API, criptografadas</h3>
+                <p>Use o modo 100% local ou conecte suas próprias chaves (OpenAI, ElevenLabs, YouTube). Elas ficam protegidas pelo próprio Windows (DPAPI) — nunca em texto aberto.</p>
+              </div>
+              <div class="bento-ui">
+                <div class="bento-row"><span>Modo local (sem créditos extras)</span><span class="pill-ok">Incluído</span></div>
+                <div class="bento-row"><span>Armazenamento de chaves</span><span class="mono" style="font-size:0.76rem;color:var(--fg-muted)">Windows DPAPI</span></div>
+              </div>
+            </div>
+
+            <div class="bento-card span-5">
+              <div>
+                <h3>Aceleração NVIDIA inteligente</h3>
+                <p>Detecta automaticamente a geração da sua placa (incluindo RTX série 50 com CUDA 12.8) e preserva o fallback em CPU se não houver GPU.</p>
+              </div>
+              <div class="bento-ui">
+                <div class="bento-row"><span>RTX 50 (Blackwell)</span><span class="pill-ok">CUDA 12.8</span></div>
+                <div class="bento-row"><span>RTX 20 / 30 / 40</span><span class="pill-ok">CUDA 12.4</span></div>
+                <div class="bento-row"><span>Sem placa NVIDIA</span><span class="pill-brand">CPU otimizada</span></div>
+              </div>
+            </div>
+
+            <div class="bento-card span-7">
+              <div>
+                <h3>Instalação sob demanda — sem entupir seu disco</h3>
+                <p>O instalador inicial é enxuto. Cada motor opcional (Whisper, Áudio, Clonagem, ComfyUI) só ocupa espaço se você clicar para instalar — e checa o espaço livre antes de começar.</p>
+              </div>
+              <div class="bento-ui">
+                <div class="bento-row"><span>Download interrompido se a internet cair</span><span class="pill-ok">Continua de onde parou</span></div>
+                <div class="bento-row"><span>Verificação de integridade antes de ativar</span><span class="pill-ok">Hash por arquivo</span></div>
+                <div class="bento-row"><span>Simule antes de baixar</span><a href="requisitos.html" style="color:var(--brand-strong);font-weight:600">Abrir simulador →</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CATÁLOGO DE 13 FERRAMENTAS POR ABAS — Inspirado no Screen Studio
+           ================================================================= -->
+      <section class="section section-bordered" id="ferramentas">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">13 FERRAMENTAS INTEGRADAS</span>
+            <h2 class="display-h2">
+              Tudo isso já incluído.
+              <span class="tone-muted">Sem módulos "em breve" travando sua compra.</span>
+            </h2>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-chips" role="group" aria-label="Filtrar ferramentas">
+              <button type="button" class="filter-chip is-active" data-home-filter="todos">Todas (13)</button>
+              <button type="button" class="filter-chip" data-home-filter="editar">Edição de vídeo (6)</button>
+              <button type="button" class="filter-chip" data-home-filter="criar">Criação com IA (2)</button>
+              <button type="button" class="filter-chip" data-home-filter="publicar">Publicação (2)</button>
+              <button type="button" class="filter-chip" data-home-filter="voz">Voz (3)</button>
+            </div>
+            <a href="ferramentas.html" class="btn btn-ghost">Ver detalhes técnicos e requisitos →</a>
+          </div>
+
+          <div id="home-tools-grid" class="tools-grid"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           PREÇOS "TUDO INCLUÍDO" — Inspirado no Screen Studio
+           ================================================================= -->
+      <section class="section section-bordered" id="planos">
+        <div class="container">
+          <div class="section-head section-head-center">
+            <span class="eyebrow">PLANOS</span>
+            <h2 class="display-h2">
+              Tudo incluído.
+              <span class="tone-muted">Escolha só como prefere pagar.</span>
+            </h2>
+            <p class="lead">Comece com <strong>14 dias grátis</strong> ao criar sua conta — todas as 13 ferramentas liberadas desde o primeiro dia.</p>
+          </div>
+
+          <div class="pricing-grid">
+            <div class="plan-card is-featured">
+              <span class="plan-tag">Economize ~25%</span>
+              <div>
+                <h3 style="margin:0;font-size:1.15rem">Anual à vista</h3>
+                <div class="plan-price">
+                  <strong>R$ 312,90</strong>
+                  <span>/ano</span>
+                </div>
+                <p style="margin:0;font-size:0.88rem;color:var(--fg-muted)">Equivale a ~R$ 26,08/mês · pagamento único no Cartão ou Pix.</p>
+              </div>
+
+              <ul class="plan-list">
+                <li>Todas as 13 ferramentas liberadas, sem limite de uso local</li>
+                <li>Sem renovação automática surpresa</li>
+                <li>Renovar antes de vencer soma 365 dias ao saldo atual</li>
+                <li>Até 2 computadores por conta + offline até 72h</li>
+              </ul>
+
+              <a href="download.html" class="btn btn-primary btn-lg">Baixar e testar 14 dias grátis</a>
+            </div>
+
+            <div class="plan-card">
+              <div>
+                <h3 style="margin:0;font-size:1.15rem">Mensal</h3>
+                <div class="plan-price">
+                  <strong>R$ 35,00</strong>
+                  <span>/mês</span>
+                </div>
+                <p style="margin:0;font-size:0.88rem;color:var(--fg-muted)">Sem fidelidade. Cancele quando quiser direto pelo painel.</p>
+              </div>
+
+              <ul class="plan-list">
+                <li>Todas as 13 ferramentas liberadas, sem limite de uso local</li>
+                <li>Cancelamento em poucos cliques pelo painel da assinatura</li>
+                <li>Todas as atualizações e correções incluídas</li>
+                <li>Até 2 computadores por conta + offline até 72h</li>
+              </ul>
+
+              <a href="download.html" class="btn btn-secondary btn-lg">Começar teste grátis</a>
+            </div>
+          </div>
+
+          <div class="guarantees-strip">
+            <div class="guarantee-box"><strong>14 dias grátis</strong><span>Sem cadastrar cartão</span></div>
+            <div class="guarantee-box"><strong>7 dias de garantia</strong><span>Reembolso integral</span></div>
+            <div class="guarantee-box"><strong>Até 2 PCs</strong><span>Na mesma conta</span></div>
+            <div class="guarantee-box"><strong>Offline até 72h</strong><span>Sem depender de nuvem</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           FAQ + CTA FINAL
+           ================================================================= -->
+      <section class="section section-bordered">
+        <div class="container">
+          <div class="section-head section-head-center">
+            <span class="eyebrow">DÚVIDAS FREQUENTES</span>
+            <h2 class="display-h2">Respostas diretas antes de instalar.</h2>
+          </div>
+
+          <div id="faq-mount" class="faq-list"></div>
+
+          <div style="text-align:center;margin-top:24px">
+            <a href="ajuda.html" class="btn btn-ghost">Ver central de ajuda completa →</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:16px">
+        <div class="container">
+          <div class="final-cta">
+            <span class="eyebrow">PRONTO PARA PRODUZIR MAIS RÁPIDO?</span>
+            <h2 class="display-h2" style="margin-bottom:14px">Teste o P4C no seu PC por 14 dias.</h2>
+            <p class="lead" style="max-width:560px;margin:0 auto 28px">
+              Baixe o instalador para Windows, crie sua conta e experimente todas as ferramentas localmente — sem compromisso.
+            </p>
+            <div class="hero-cta-row" style="margin:0">
+              <a href="download.html" class="btn btn-primary btn-lg">Baixar P4C para Windows ↓</a>
+              <a href="requisitos.html" class="btn btn-secondary btn-lg">Ver se meu PC roda</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal de vídeo de introdução -->
+    <div id="intro-video-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Demonstração do P4C">
+      <div class="modal-box">
+        <div class="modal-head">
+          <span>Demonstração do P4C para Windows</span>
+          <button id="close-intro-video" type="button" class="btn btn-icon" aria-label="Fechar">✕</button>
+        </div>
+        <div id="intro-video-body"></div>
+      </div>
+    </div>
+
+    <div id="site-footer-mount"></div>
+
+    <script src="./config.js"></script>
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

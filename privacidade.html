@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Política de Privacidade — P4C</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="legal">
+    <div id="site-header-mount"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow">PRIVACIDADE & LGPD</span>
+          <h1 class="display-h1" style="font-size:clamp(2rem,4vw,3rem)">Política de Privacidade</h1>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:8px">
+        <div class="container">
+          <article class="legal-article">
+            <div class="legal-banner">
+              <strong>Prévia em revisão antes do lançamento comercial (1.0):</strong> esta página resume o rascunho em preparação (<span class="mono">docs/legal/POLITICA-DE-PRIVACIDADE.md</span>). Prazos detalhados de retenção e fornecedores serão finalizados antes da ativação de cobranças reais.
+            </div>
+
+            <h2>1. Seus vídeos e áudios ficam no seu computador</h2>
+            <p>Os arquivos de vídeo, áudio, transcrições, legendas e projetos criados no P4C são processados e armazenados <strong>localmente no seu computador</strong>. Nosso servidor de contas não recebe seus arquivos de mídia.</p>
+
+            <h2>2. Dados coletados para conta, teste e assinatura</h2>
+            <ul>
+              <li><strong>Cadastro e acesso:</strong> nome, e-mail, foto de perfil (quando entra com Google) e senha protegida com hash Argon2id.</li>
+              <li><strong>Proteção contra abuso do teste grátis:</strong> um identificador derivado por hash do computador (SHA-256) para controlar a cota de teste por máquina e o limite de 2 aparelhos.</li>
+              <li><strong>Pagamentos:</strong> processados pela Stripe; não armazenamos dados completos do seu cartão de crédito.</li>
+            </ul>
+
+            <h2>3. Chaves de API e relatórios de erro</h2>
+            <ul>
+              <li>Chaves de API opcionais (ex.: OpenAI, ElevenLabs, YouTube) ficam salvas exclusivamente no seu PC, criptografadas pelo Windows (DPAPI).</li>
+              <li>Relatórios de erro só são enviados quando você clica para enviar, após visualizar o conteúdo — com remoção automática de chaves, e-mails e nome do usuário do Windows.</li>
+            </ul>
+
+            <h2>4. Seus direitos e contato</h2>
+            <p>Você pode solicitar exclusão da conta dentro do próprio aplicativo (com confirmação por código de e-mail) ou exercer seus direitos previstos na LGPD escrevendo para <a href="mailto:p4c.suporte@gmail.com" style="text-decoration:underline">p4c.suporte@gmail.com</a>.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+
+    <script src="./config.js"></script>
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

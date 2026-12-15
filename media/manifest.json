@@ -1,0 +1,9 @@
+{
+  "introVideo": false,
+  "audioDemo": false,
+  "screens": {
+    "inicioEscuro": true,
+    "ferramenta": true,
+    "computador": true
+  }
+}

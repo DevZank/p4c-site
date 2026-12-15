@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meu PC roda o P4C? — Requisitos e Simulador</title>
+    <meta name="description" content="Simule o desempenho das 13 ferramentas do P4C no seu computador Windows — com ou sem placa de vídeo NVIDIA." />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="requisitos">
+    <div id="site-header-mount"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow">SIMULADOR DE COMPATIBILIDADE</span>
+          <h1 class="display-h1" style="font-size:clamp(2.1rem,4.4vw,3.4rem)">
+            Meu PC roda o P4C?
+            <span class="tone-muted">Descubra em 10 segundos.</span>
+          </h1>
+          <p class="lead" style="max-width:680px">
+            Selecione abaixo o perfil do seu computador Windows. O simulador mostra exatamente o que roda rápido na placa NVIDIA, o que funciona no processador e quando vale usar sua chave de API.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:12px">
+        <div class="container">
+          <div class="sim-shell">
+            <div class="sim-controls">
+              <div class="sim-group">
+                <label>Placa de vídeo</label>
+                <div class="sim-options">
+                  <button type="button" class="sim-btn is-active" data-sim-group="gpu" data-sim-value="none">Sem NVIDIA</button>
+                  <button type="button" class="sim-btn" data-sim-group="gpu" data-sim-value="nvidia4">NVIDIA 4–6 GB</button>
+                  <button type="button" class="sim-btn" data-sim-group="gpu" data-sim-value="nvidia8">NVIDIA 8 GB+</button>
+                </div>
+              </div>
+
+              <div class="sim-group">
+                <label>Memória RAM</label>
+                <div class="sim-options">
+                  <button type="button" class="sim-btn is-active" data-sim-group="ram" data-sim-value="8">8 GB</button>
+                  <button type="button" class="sim-btn" data-sim-group="ram" data-sim-value="16">16 GB ou mais</button>
+                </div>
+              </div>
+
+              <div class="sim-group">
+                <label>Armazenamento</label>
+                <div class="sim-options">
+                  <button type="button" class="sim-btn is-active" data-sim-group="disk" data-sim-value="ssd">SSD</button>
+                  <button type="button" class="sim-btn" data-sim-group="disk" data-sim-value="hd">HD comum</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-summary">
+              <div style="max-width:680px">
+                <strong id="sim-summary-title" style="display:block;font-size:1.05rem;margin-bottom:4px"></strong>
+                <span id="sim-summary-desc" style="font-size:0.88rem;color:var(--fg-muted)"></span>
+              </div>
+              <span id="sim-summary-disk" class="pill-brand mono"></span>
+            </div>
+
+            <div id="sim-results" class="sim-results"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-bordered">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">ESPECIFICAÇÕES</span>
+            <h2 class="display-h2">Requisitos mínimos vs. recomendados.</h2>
+          </div>
+
+          <div class="bento-grid">
+            <div class="bento-card span-6">
+              <div>
+                <h3>Mínimo (qualquer PC Windows)</h3>
+                <p>Ideal para edição de silêncios, legendas, censura, transcrição, narração local e ferramentas com chave de API.</p>
+              </div>
+              <div class="bento-ui">
+                <div class="bento-row"><span>Sistema operacional</span><strong>Windows 10 ou 11 (64 bits)</strong></div>
+                <div class="bento-row"><span>Placa de vídeo</span><strong>Não obrigatória (roda na CPU)</strong></div>
+                <div class="bento-row"><span>Memória RAM</span><strong>8 GB</strong></div>
+                <div class="bento-row"><span>Espaço livre inicial</span><strong>5 GB + motores escolhidos</strong></div>
+              </div>
+            </div>
+
+            <div class="bento-card span-6">
+              <div>
+                <h3>Recomendado (modo local completo e rápido)</h3>
+                <p>Desbloqueia aceleração CUDA em áudio, legendas, clonagem de voz e geração local de imagens SDXL.</p>
+              </div>
+              <div class="bento-ui">
+                <div class="bento-row"><span>Sistema operacional</span><strong>Windows 11 (64 bits)</strong></div>
+                <div class="bento-row"><span>Placa de vídeo</span><strong>NVIDIA 8 GB+ VRAM (RTX 20/30/40/50)</strong></div>
+                <div class="bento-row"><span>Memória RAM</span><strong>16 GB ou mais</strong></div>
+                <div class="bento-row"><span>Armazenamento</span><strong>SSD com 25 GB+ livres</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+
+    <script src="./config.js"></script>
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
