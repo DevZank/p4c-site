@@ -492,9 +492,9 @@
         const PLAY_SVG =
           '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>'
         const MUTED_SVG =
-          '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><span>Som</span>'
+          '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><span></span>'
         const UNMUTED_SVG =
-          '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Com som</span>'
+          '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span></span>'
         const syncIcon = () => {
           if (!toggleBtn) return
           toggleBtn.innerHTML = vid.paused ? PLAY_SVG : PAUSE_SVG
@@ -596,46 +596,87 @@
     }
 
     // Vídeos quadrados 1:1 da seção de ferramentas em destaque (ativados via manifest.json)
+    const toolMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
     const toolVideoMap = [
-      ["silencios", "slot-tool-video-silencios"],
-      ["cortes", "slot-tool-video-cortes"],
-      ["legendas", "slot-tool-video-legendas"],
-      ["audio", "slot-tool-video-audio"],
+      ["silencios", "Remover silêncios"],
+      ["cortes", "Cortes automáticos"],
+      ["legendas", "Legendas"],
+      ["audio", "Tratamento de áudio"],
     ]
-    for (const [key, elId] of toolVideoMap) {
+    for (const [key, label] of toolVideoMap) {
       const src = cfg.media?.toolShowcaseVideos?.[key]
-      if (manifest.toolShowcaseVideos?.[key] && src) {
-        const el = document.getElementById(elId)
-        if (el) {
-          el.innerHTML = `<video class="tool-square-video" src="${src}" autoplay loop muted playsinline></video>`
-        }
+      const poster = cfg.media?.toolShowcasePosters?.[key]
+      const enabled = manifest.toolShowcaseVideos?.[key] ?? (location.protocol === "file:" && Boolean(poster))
+      const slot = document.getElementById(`slot-tool-video-${key}`)
+      if (!enabled || !src || !slot) continue
+
+      const fallback = [...slot.childNodes]
+      const video = document.createElement("video")
+      video.className = "tool-square-video"
+      video.muted = true
+      video.defaultMuted = true
+      video.loop = true
+      video.playsInline = true
+      video.preload = "none"
+      video.setAttribute("aria-label", `Demonstração visual de ${label}`)
+      if (poster) video.poster = poster
+
+      const toggle = document.createElement("button")
+      toggle.type = "button"
+      toggle.className = "tool-video-toggle"
+      toggle.setAttribute("aria-label", `Reproduzir demonstração de ${label}`)
+
+      let canAutoplay = !toolMotion.matches
+      const play = () => video.play().catch(() => {})
+      const observer = "IntersectionObserver" in window
+        ? new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) video.pause()
+          else if (canAutoplay) play()
+        }, { threshold: 0.35 })
+        : null
+      video.addEventListener("error", () => {
+        observer?.disconnect()
+        slot.replaceChildren(...fallback)
+      }, { once: true })
+      for (const event of ["play", "pause"]) {
+        video.addEventListener(event, () => {
+          toggle.classList.toggle("is-playing", !video.paused)
+          toggle.setAttribute("aria-label", `${video.paused ? "Reproduzir" : "Pausar"} demonstração de ${label}`)
+        })
       }
+      toggle.addEventListener("click", () => {
+        canAutoplay = video.paused
+        if (video.paused) play()
+        else video.pause()
+      })
+
+      video.src = src
+      slot.replaceChildren(video, toggle)
+      if (observer) observer.observe(slot)
+      else if (canAutoplay) play()
     }
 
-    // 5B. Ferramentas de áudio e amostras de mídia configuradas.
+    // 5B. Comparação de áudio com o mesmo trecho de vídeo em todas as versões.
     const audioPanel = document.getElementById("audio-showcase")
     if (audioPanel) {
       const audioModes = {
         original: {
-          label: "Tratamento de áudio na P4C",
-          caption: "Comece pela faixa original do vídeo e escolha o trecho que quer tratar.",
+          label: "Áudio original",
+          caption: "Duas pessoas conversam com o ruído do evento ao fundo. Dê play para ouvir o original.",
           image: "tratamento-audio.png",
           height: 938,
-          src: cfg.media?.audioOriginal,
         },
         tratado: {
-          label: "Tratamento de áudio na P4C",
-          caption: "Reduza o ruído ou a música de fundo e preserve a fala.",
+          label: "Áudio tratado pela P4C",
+          caption: "Ouça as mesmas duas pessoas com o ruído de fundo reduzido pela P4C.",
           image: "tratamento-audio.png",
           height: 938,
-          src: cfg.media?.audioTreated,
         },
         isolado: {
-          label: "Isolar vozes na P4C",
-          caption: "Separe a conversa em faixas individuais para ouvir e editar cada voz.",
+          label: "Voz isolada pela P4C",
+          caption: "Alterne entre entrevistador e entrevistado. O vídeo continua no mesmo ponto para você comparar.",
           image: "isolar-vozes.png",
           height: 1112,
-          src: cfg.media?.audioIsolated,
         },
       }
       const tabs = [...document.querySelectorAll("button[data-audio-mode]")]
@@ -643,33 +684,65 @@
       const label = document.getElementById("audio-deck-label")
       const caption = document.getElementById("audio-caption")
       const preview = document.getElementById("audio-preview")
+      const credit = document.getElementById("audio-deck-credit")
+      const voices = document.getElementById("audio-voice-options")
+      const voiceButtons = [...voices.querySelectorAll("[data-audio-voice]")]
+      const sources = cfg.media?.audioShowcase
+      const enabled = manifest.audioDemo ?? (location.protocol === "file:" && Boolean(sources?.original))
+      let selectedVoice = voiceButtons[0]
+      let pendingPlayback = null
+      if (sources?.poster) preview.poster = sources.poster
+
+      preview.addEventListener("loadedmetadata", () => {
+        if (!pendingPlayback) return
+        const { position, playing } = pendingPlayback
+        pendingPlayback = null
+        preview.currentTime = Math.min(position, Math.max(0, preview.duration - 0.05))
+        if (playing) void preview.play().catch(() => {})
+      })
+      preview.addEventListener("error", () => {
+        pendingPlayback = null
+        preview.hidden = true
+        image.hidden = false
+        credit.hidden = true
+        caption.textContent = "Não foi possível carregar a amostra. Selecione uma opção para tentar de novo."
+        preview.removeAttribute("src")
+      })
+
       const selectAudio = (tab) => {
-        const mode = audioModes[tab.dataset.audioMode]
+        const key = tab.dataset.audioMode
+        const mode = audioModes[key]
         if (!mode) return
         for (const button of tabs) button.setAttribute("aria-selected", String(button === tab))
         audioPanel.setAttribute("aria-labelledby", tab.id)
-        audioPanel.dataset.activeMode = tab.dataset.audioMode
-        image.src = `./assets/product/${mode.image}`
-        image.height = mode.height
-        image.alt = `Tela de ${mode.label}.`
+        audioPanel.dataset.activeMode = key
         label.textContent = mode.label
         caption.textContent = mode.caption
-        const source = manifest.audioDemo ? mode.src : ""
-        preview.hidden = !source
+        const separating = key === "isolado"
+        const source = enabled ? sources?.[separating ? selectedVoice.dataset.audioVoice : key] : ""
+        preview.hidden = credit.hidden = !source
+        image.hidden = Boolean(source)
+        voices.hidden = !source || !separating
         if (!source) {
           preview.pause()
+          image.src = `./assets/product/${mode.image}`
+          image.height = mode.height
+          image.alt = `Tela de ${mode.label}.`
           return
         }
+        if (separating) label.textContent = `Voz isolada · ${selectedVoice.textContent}`
         if (preview.getAttribute("src") === source) return
-        const position = preview.currentTime
-        const wasPlaying = !preview.paused
-        preview.onloadedmetadata = () => {
-          preview.currentTime = Math.min(position, preview.duration)
-          if (wasPlaying) void preview.play().catch(() => {})
-        }
+        pendingPlayback ??= { position: preview.ended ? 0 : preview.currentTime, playing: !preview.paused }
         preview.src = source
       }
       for (const tab of tabs) tab.addEventListener("click", () => selectAudio(tab))
+      for (const button of voiceButtons) {
+        button.addEventListener("click", () => {
+          selectedVoice = button
+          for (const voice of voiceButtons) voice.setAttribute("aria-pressed", String(voice === button))
+          selectAudio(tabs.find((tab) => tab.dataset.audioMode === "isolado"))
+        })
+      }
       selectAudio(tabs[0])
     }
 

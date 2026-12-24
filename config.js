@@ -25,9 +25,13 @@ window.P4C_SITE_CONFIG = {
   media: {
     introVideo: "media/intro-p4c.mp4",
     introPoster: "media/intro-poster.png",
-    audioOriginal: "media/audio-original.mp3",
-    audioTreated: "media/audio-tratado.mp3",
-    audioIsolated: "media/audio-isolado.mp3",
+    audioShowcase: {
+      original: "media/voz-demo-original.mp4",
+      tratado: "media/voz-demo-tratado.mp4",
+      voz1: "media/voz-demo-voz-1.mp4",
+      voz2: "media/voz-demo-voz-2.mp4",
+      poster: "media/voz-demo-poster.webp",
+    },
     screens: {
       inicioEscuro: "media/tela-inicio-escuro.png",
       inicioClaro: "media/tela-inicio-claro.png",
@@ -39,6 +43,12 @@ window.P4C_SITE_CONFIG = {
       cortes: "media/tool-cortes.mp4",
       legendas: "media/tool-legendas.mp4",
       audio: "media/tool-audio.mp4",
+    },
+    toolShowcasePosters: {
+      silencios: "media/tool-silencios-poster.webp",
+      cortes: "media/tool-cortes-poster.webp",
+      legendas: "media/tool-legendas-poster.webp",
+      audio: "media/tool-audio-poster.webp",
     },
   },
 }

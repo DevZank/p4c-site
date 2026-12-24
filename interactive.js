@@ -737,107 +737,6 @@
   }
 
   // =========================================================================
-  // 4. Parallax 3D de Scroll na Galeria Editorial das 4 Ferramentas
-  //    Os ícones 3D à frente dos quadrados deslizam em velocidade diferente
-  //    ao rolar a página, com leve rotação orgânica e reação ao mouse.
-  // =========================================================================
-  const initToolsParallax = () => {
-    const items = Array.from(document.querySelectorAll(".tool-float-3d"))
-    if (!items.length) return
-
-    if (prefersReducedMotion()) {
-      items.forEach((el) => {
-        el.style.transform = "translate3d(0, 0, 0)"
-      })
-      return
-    }
-
-    const states = items.map((el) => ({
-      el,
-      stage: el.closest(".tool-square-stage") || el.parentElement,
-      speedY: parseFloat(el.dataset.parallaxSpeed || "-70"),
-      maxRot: parseFloat(el.dataset.parallaxRot || "-8"),
-      shiftX: parseFloat(el.dataset.parallaxX || "0"),
-      curY: 0,
-      curX: 0,
-      curR: 0,
-    }))
-
-    let pointerNx = 0
-    let pointerNy = 0
-    let rafId = 0
-    const compact = window.matchMedia("(max-width: 1024px), (pointer: coarse), (hover: none)")
-
-    const step = () => {
-      if (document.hidden) {
-        rafId = 0
-        return
-      }
-      if (compact.matches) {
-        states.forEach(({ el }) => { el.style.transform = "" })
-        rafId = 0
-        return
-      }
-      const vh = window.innerHeight || 800
-      let needsMore = false
-
-      for (const s of states) {
-        const rect = s.stage.getBoundingClientRect()
-        // Progresso normalizado: -1 (entrando por baixo) -> 0 (centro) -> +1 (saindo por cima)
-        const center = rect.top + rect.height * 0.5
-        const raw = (vh * 0.5 - center) / (vh * 0.65)
-        const progress = Math.max(-1.25, Math.min(1.25, raw))
-
-        const targetY = progress * s.speedY + pointerNy * 8
-        const targetX = progress * s.shiftX + pointerNx * 10
-        const targetR = progress * s.maxRot + pointerNx * 2.5
-
-        s.curY += (targetY - s.curY) * 0.11
-        s.curX += (targetX - s.curX) * 0.11
-        s.curR += (targetR - s.curR) * 0.11
-
-        if (
-          Math.abs(targetY - s.curY) > 0.08 ||
-          Math.abs(targetX - s.curX) > 0.08 ||
-          Math.abs(targetR - s.curR) > 0.03
-        ) {
-          needsMore = true
-        }
-
-        s.el.style.transform = `translate3d(${s.curX.toFixed(2)}px, ${s.curY.toFixed(2)}px, 0) rotate(${s.curR.toFixed(2)}deg)`
-      }
-
-      if (needsMore) {
-        rafId = requestAnimationFrame(step)
-      } else {
-        rafId = 0
-      }
-    }
-
-    const requestTick = () => {
-      if (!rafId && !document.hidden) {
-        rafId = requestAnimationFrame(step)
-      }
-    }
-
-    window.addEventListener("scroll", requestTick, { passive: true })
-    window.addEventListener("resize", requestTick, { passive: true })
-    compact.addEventListener("change", requestTick)
-    if (hasFinePointer()) {
-      window.addEventListener(
-        "pointermove",
-        (e) => {
-          pointerNx = e.clientX / Math.max(1, window.innerWidth) - 0.5
-          pointerNy = e.clientY / Math.max(1, window.innerHeight) - 0.5
-          requestTick()
-        },
-        { passive: true },
-      )
-    }
-    requestTick()
-  }
-
-  // =========================================================================
   // 5. Transição Cinematográfica do Palco / Vídeo ("Produza" + Entrada 3D)
   //    Scroll-driven nativo com position: sticky (zero scroll-hijacking):
   //    0.00-0.28: Cortina "Produza" preenche a tela sob o header e abre
@@ -3013,7 +2912,6 @@
   initScrollCanvas()
   initCustomCursor()
   initInteractiveDemos()
-  initToolsParallax()
   initStageCinema()
   initCreateParallax()
   initGlobalGlobe()

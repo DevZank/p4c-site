@@ -1,15 +1,15 @@
 {
   "introVideo": true,
-  "audioDemo": false,
+  "audioDemo": true,
   "screens": {
     "inicioEscuro": true,
     "ferramenta": true,
     "computador": true
   },
   "toolShowcaseVideos": {
-    "silencios": false,
-    "cortes": false,
-    "legendas": false,
-    "audio": false
+    "silencios": true,
+    "cortes": true,
+    "legendas": true,
+    "audio": true
   }
 }

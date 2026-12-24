@@ -54,8 +54,7 @@
   pointer-events: none;
 }
 
-.sim-icon,
-.sim-gpu-logo {
+.sim-icon {
   width: 18px;
   height: 18px;
   flex: none;
@@ -71,7 +70,14 @@
 }
 
 .sim-gpu-logo {
-  width: 24px;
+  flex: none;
+  border-radius: 3px;
+  object-fit: contain;
+}
+
+.sim-amd-logo {
+  padding-inline: 3px;
+  background: #171719;
 }
 
 .sim-field {
