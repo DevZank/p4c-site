@@ -662,7 +662,7 @@
       const audioModes = {
         original: {
           label: "Áudio original",
-          caption: "Duas pessoas conversam com ruído de fundo. Dê play para ouvir o original.",
+          caption: "Duas pessoas conversam com o ruído do evento ao fundo. Dê play para ouvir o original.",
           image: "tratamento-audio.png",
           height: 938,
         },
@@ -674,7 +674,7 @@
         },
         isolado: {
           label: "Voz isolada pela P4C",
-          caption: "Alterne entre Participante 1 e Participante 2. O vídeo continua no mesmo ponto para você comparar.",
+          caption: "Alterne entre entrevistador e entrevistado. O vídeo continua no mesmo ponto para você comparar.",
           image: "isolar-vozes.png",
           height: 1112,
         },
@@ -704,7 +704,7 @@
         pendingPlayback = null
         preview.hidden = true
         image.hidden = false
-        if (credit) credit.hidden = true
+        credit.hidden = true
         caption.textContent = "Não foi possível carregar a amostra. Selecione uma opção para tentar de novo."
         preview.removeAttribute("src")
       })
@@ -720,8 +720,7 @@
         caption.textContent = mode.caption
         const separating = key === "isolado"
         const source = enabled ? sources?.[separating ? selectedVoice.dataset.audioVoice : key] : ""
-        preview.hidden = !source
-        if (credit) credit.hidden = !source
+        preview.hidden = credit.hidden = !source
         image.hidden = Boolean(source)
         voices.hidden = !source || !separating
         if (!source) {
