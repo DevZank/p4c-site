@@ -169,60 +169,12 @@
       const email = cfg.supportEmail || "p4c.suporte@gmail.com"
       footerHost.innerHTML = `
         <footer class="site-footer">
-          <div class="container">
-            <div class="footer-grid">
-              <div>
-                <a href="/" class="brand-link" style="margin-bottom:12px">
-                  <img src="./assets/Logomark.png" alt="P4C" class="brand-logo brand-logo-dark" style="height:22px" />
-                  <img src="./assets/Logomark-tema-claro.png" alt="P4C" class="brand-logo brand-logo-light" style="height:22px" />
-                </a>
-                <p style="margin:0 0 12px;max-width:290px;font-size:0.84rem">
-                  Estúdio de vídeo, áudio e IA rodando direto no seu Windows. Compatível com NVIDIA, AMD, Intel e PCs comuns.
-                </p>
-                <span class="mono" style="font-size:0.75rem">Windows 10/11 (64-bit)</span>
-              </div>
-
-              <div class="footer-col">
-                <h4>Produto</h4>
-                <ul>
-                  <li><a href="/ferramentas">Ferramentas (13)</a></li>
-                  <li><a href="/download">Download Windows</a></li>
-                  <li><a href="/precos">Planos e preços</a></li>
-                  <li><a href="/novidades">Novidades</a></li>
-                </ul>
-              </div>
-
-              <div class="footer-col">
-                <h4>Recursos</h4>
-                <ul>
-                  <li><a href="/requisitos">Desempenho</a></li>
-                  <li><a href="/ajuda#primeiros-passos">Primeiros passos</a></li>
-                  <li><a href="/ajuda#faq">Perguntas frequentes</a></li>
-                  <li><a href="/download#atualizacoes">Atualização e segurança</a></li>
-                </ul>
-              </div>
-
-              <div class="footer-col">
-                <h4>Conta e suporte</h4>
-                <ul>
-                  <li><a href="/ajuda#assinatura">Gerenciar assinatura</a></li>
-                  <li><a href="/precos#garantia">Reembolso em 7 dias</a></li>
-                  <li><button type="button" class="footer-copy-link" data-copy-literal="${email}" title="Clique para copiar o e-mail de suporte">${email}</button></li>
-                </ul>
-              </div>
-
-              <div class="footer-col">
-                <h4>Legal</h4>
-                <ul>
-                  <li><a href="/termos">Termos de Uso</a></li>
-                  <li><a href="/privacidade">Política de Privacidade</a></li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="footer-bottom">
-              <span>© ${new Date().getFullYear()} P4C · Seus vídeos permanecem no seu computador.</span>
-              <span class="mono" data-release-badge>Versão ${cfg.fallbackVersion || "0.6.4"}</span>
+          <div class="container footer-line">
+            <span>© ${new Date().getFullYear()} P4C</span>
+            <div class="footer-links">
+              <a href="/termos">Termos de uso</a>
+              <a href="/privacidade">Privacidade</a>
+              <button type="button" class="footer-copy-link" data-copy-literal="${email}" title="${email}"><span data-copy-label aria-live="polite">Copiar e-mail do suporte</span></button>
             </div>
           </div>
         </footer>
@@ -245,9 +197,6 @@
     document.querySelectorAll("[data-release-version]").forEach((el) => {
       el.textContent = `Versão ${version}`
     })
-    document.querySelectorAll("[data-release-badge]").forEach((el) => {
-      el.textContent = `Versão ${version}`
-    })
     document.querySelectorAll("[data-release-size]").forEach((el) => {
       el.textContent = sizeText || "Windows 10/11 (64-bit)"
     })
@@ -258,7 +207,10 @@
       })
     }
     document.querySelectorAll("[data-sha256-value]").forEach((el) => {
-      el.textContent = sha256 || "Será exibido automaticamente após publicar a versão no GitHub Releases."
+      el.textContent = sha256 || "Código indisponível para esta versão."
+    })
+    document.querySelectorAll('[data-copy-text="sha-display"]').forEach((button) => {
+      button.hidden = !sha256
     })
     document.querySelectorAll("[data-direct-download]").forEach((btn) => {
       if (url) {
@@ -380,7 +332,7 @@
 
     const banner = document.getElementById("download-platform-banner")
     if (banner) {
-      banner.textContent = "Instalador para Windows 10 e 11 (64 bits). Abra esta página no seu PC Windows para instalar a P4C."
+      banner.textContent = "Abra esta página no seu PC Windows para instalar a P4C."
       banner.hidden = false
     }
 
@@ -457,10 +409,11 @@
         const text = targetId ? document.getElementById(targetId)?.textContent?.trim() : btn.getAttribute("data-copy-literal")
         if (!text) return
         const copied = await copyText(text)
+        const label = btn.querySelector("[data-copy-label]") || btn
         clearTimeout(btn.copyFeedbackTimer)
-        btn.copyFeedbackTimer = setTimeout(() => (btn.textContent = btn.dataset.copyLabel), 1800)
-        btn.dataset.copyLabel ??= btn.textContent
-        btn.textContent = copied ? "Copiado ✓" : "Não foi possível copiar"
+        btn.copyFeedbackTimer = setTimeout(() => (label.textContent = btn.dataset.copyLabel), 1800)
+        btn.dataset.copyLabel ??= label.textContent
+        label.textContent = copied ? "Copiado ✓" : "Não foi possível copiar"
       })
     })
   }
@@ -763,7 +716,7 @@
     wfPills.forEach((p) => p.addEventListener("click", () => renderWorkflow(p.getAttribute("data-workflow"))))
     renderWorkflow("planejar")
 
-    // 5D. Grid de 13 ferramentas com abas na Home (Screen Studio-style)
+    // 5D. Grid de ferramentas com abas na Home
     const homeToolsMount = document.getElementById("home-tools-grid")
     if (homeToolsMount) {
       const catById = Object.fromEntries(data.categories.map((c) => [c.id, c]))
@@ -800,115 +753,127 @@
   // =========================================================================
   // 6. Página Catálogo de Ferramentas (ferramentas.html)
   // =========================================================================
+  const pageIcons = {
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',
+    user: '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+    search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
+    monitor: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>',
+    film: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16m10-16v16M3 10h4m-4 4h4m10-4h4m-4 4h4"/>',
+    spark: '<path d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6z"/>',
+    send: '<path d="m3 10 18-7-7 18-3-8zm8 3L21 3"/>',
+    mic: '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-3 0h6"/>',
+    folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 12 12M8 16l4-4m2-2 6-6"/>',
+    captions: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 11h3m3 0h4M7 15h5m3 0h2"/>',
+    audio: '<path d="M3 12h3l2-5 4 10 3-8 2 3h4"/>',
+    text: '<path d="M7 3h8l4 4v14H5V3zm6 0v5h6M8 12h8m-8 4h8"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 6"/>',
+    palette: '<path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.5-3.3 1.3 1.3 0 0 1 1-2.2H18a3 3 0 0 0 3-3.2A9.2 9.2 0 0 0 12 3Z"/><path d="M7.5 10h.1m3-3h.1m4.1 0h.1m3 3h.1"/>',
+    avatar: '<circle cx="12" cy="9" r="3"/><path d="M6 18a6 6 0 0 1 12 0M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3M4 16v3a1 1 0 0 0 1 1h3m8 0h3a1 1 0 0 0 1-1v-3"/>',
+    radar: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 7-7"/>',
+    compress: '<path d="M3 8h5V3m13 5h-5V3M3 16h5v5m13-5h-5v5"/>',
+    refresh: '<path d="M3 11a9 9 0 0 1 16-5l2 2m0-5v5h-5M3 21v-5h5m-5 0 2 2a9 9 0 0 0 16-5"/>',
+    merge: '<path d="M4 5h3c5 0 4 7 9 7h4M4 19h3c5 0 4-7 9-7m1-3 3 3-3 3"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
+    arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+    download: '<path d="M12 3v12m-4-4 4 4 4-4m-12 4v5h16v-5"/>',
+    badge: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-14 5h3"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8c-.7.4-1 .9-1 1.7m0 3.5h.01"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+    copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/>',
+  }
+  const pageIcon = (name) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${pageIcons[name]}</svg>`
+  document.querySelectorAll("[data-page-icon]").forEach((slot) => {
+    slot.innerHTML = pageIcon(slot.dataset.pageIcon)
+  })
+  const normalizeSearch = (value) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim()
+
   const initToolsPage = () => {
-    if (currentPage !== "ferramentas") return
     const mount = document.getElementById("catalog-grid")
     if (!mount) return
-    const catById = Object.fromEntries(data.categories.map((c) => [c.id, c]))
-    mount.innerHTML = data.tools
-      .map((t) => {
-        const cat = catById[t.category]
-        return `
-          <article class="tool-card" data-category="${t.category}" data-search="${(t.name + " " + t.summary + " " + t.detail).toLowerCase()}">
-            <div>
-              <div class="tool-cat-badge"><span class="mock-dot ${cat.colorClass}"></span> ${cat.label}</div>
-              <h3>${t.name}</h3>
-              <p style="margin-bottom:8px">${t.summary}</p>
-              <p style="font-size:0.82rem;color:var(--fg-faint)">${t.detail}</p>
-            </div>
-            <div>
-              <div class="tool-io mono" style="margin-bottom:10px">${t.beforeAfter}</div>
-              <div class="tool-meta">
-                <span class="meta-pill">${t.cpuMode}</span>
-                <span class="meta-pill">RAM ${t.minRam} GB+</span>
-                ${t.apiOptional ? '<span class="meta-pill">Chave API opcional</span>' : '<span class="meta-pill">100% local</span>'}
-              </div>
-            </div>
-          </article>`
-      })
-      .join("")
-
-    const readHashCat = () => {
-      const h = (location.hash || "").replace("#", "")
-      return ["editar", "criar", "publicar", "voz"].includes(h) ? h : "todos"
+    const categoryIcons = { todos: "grid", editar: "film", criar: "spark", publicar: "send", voz: "mic", arquivos: "folder" }
+    const toolIcons = {
+      "remover-silencios": "scissors", legendas: "captions", censura: "captions",
+      "tratamento-de-audio": "audio", "isolar-vozes": "audio", roteiros: "text",
+      "gerador-de-imagens": "image", "radar-de-tendencias": "radar", transcricao: "text",
+      "clonagem-de-voz": "audio", "identidade-visual": "palette", "trocar-ator": "avatar",
+      comprimir: "compress", converter: "refresh", dividir: "scissors", mesclar: "merge",
+      "analisar-pasta": "search",
     }
+    const categories = [{ id: "todos", short: "Todas" }, ...data.categories]
+    const filterGroup = document.getElementById("catalog-filters")
+    filterGroup.innerHTML = categories.map((cat) => {
+      const count = cat.id === "todos" ? data.tools.length : data.tools.filter((tool) => tool.category === cat.id).length
+      return `<button type="button" class="filter-chip guide-filter" data-cat-filter="${cat.id}" aria-pressed="false">${pageIcon(categoryIcons[cat.id])}<span>${cat.short}</span><small>${count}</small></button>`
+    }).join("")
+    const categoryNames = Object.fromEntries(data.categories.map((cat) => [cat.id, cat.label]))
+    mount.innerHTML = data.tools.map((tool) => `
+      <article class="guide-tool tool-card" data-tool="${tool.slug}" data-category="${tool.category}">
+        <div class="guide-tool-top">
+          <span class="guide-symbol">${pageIcon(toolIcons[tool.slug] || categoryIcons[tool.category])}</span>
+          ${tool.nextCycle ? '<span class="guide-status">Ciclo 0.7</span>' : ""}
+        </div>
+        <span class="guide-tool-category">${categoryNames[tool.category]}</span>
+        <h2>${tool.name}</h2>
+        <p>${tool.summary}</p>
+        <details class="guide-tool-detail">
+          <summary>Como funciona</summary>
+          <p>${tool.detail}</p>
+          <p class="guide-example">${tool.beforeAfter}</p>
+        </details>
+      </article>`).join("")
 
-    let activeCat = readHashCat()
     const searchInput = document.getElementById("tools-search")
-    const chips = document.querySelectorAll("[data-cat-filter]")
-    const cards = mount.querySelectorAll(".tool-card")
-    const eyebrowEl = document.getElementById("catalog-eyebrow")
-    const titleEl = document.getElementById("catalog-title")
-    const leadEl = document.getElementById("catalog-lead")
-
-    const HEADER_COPY = {
-      todos: {
-        eyebrow: "CATÁLOGO COMPLETO · 13 FERRAMENTAS",
-        main: "13 ferramentas prontas.",
-        muted: "Todas liberadas no mesmo app.",
-        lead: "Filtre por área ou pesquise o que você precisa fazer. Cada ferramenta mostra como roda no seu computador e se aceita aceleração NVIDIA ou sua própria chave de API.",
-      },
-      editar: {
-        eyebrow: "EDIÇÃO DE VÍDEO · 6 FERRAMENTAS",
-        main: "Edição de vídeo.",
-        muted: "Deixe o vídeo pronto sem abrir um editor pesado.",
-        lead: "Remova silêncios, faça cortes automáticos, gere legendas, censure palavras, trate o áudio e isole vozes direto no seu Windows.",
-      },
-      criar: {
-        eyebrow: "CRIAÇÃO COM IA · 2 FERRAMENTAS",
-        main: "Criação com IA.",
-        muted: "Do tema ao roteiro e imagens no seu PC.",
-        lead: "Pesquise fatos reais para escrever roteiros completos e gere imagens com sua chave de API ou no seu PC com um modelo de imagens.",
-      },
-      publicar: {
-        eyebrow: "PUBLICAÇÃO · 2 FERRAMENTAS",
-        main: "Publicação e tendências.",
-        muted: "Pautas reais, títulos e descrições prontos.",
-        lead: "Acompanhe assuntos em alta no Radar de tendências e otimize títulos, descrições e hashtags para cada plataforma.",
-      },
-      voz: {
-        eyebrow: "VOZ · 3 FERRAMENTAS",
-        main: "Voz no seu computador.",
-        muted: "Narração, transcrição e clonagem local.",
-        lead: "Converta roteiros em áudio com vozes locais gratuitas, transcreva vídeos offline e clone sua voz autorizada com 15 segundos de referência.",
-      },
+    const empty = document.getElementById("catalog-empty")
+    const resultCount = document.getElementById("catalog-count")
+    const chips = [...filterGroup.querySelectorAll("button")]
+    const cards = [...mount.children]
+    const searchableText = data.tools.map((tool) =>
+      normalizeSearch([tool.name, tool.summary, tool.detail, tool.beforeAfter, categoryNames[tool.category]].join(" ")))
+    const readCategory = () => {
+      const hash = location.hash.slice(1)
+      return Object.hasOwn(categoryNames, hash) ? hash : "todos"
     }
+    let activeCategory = readCategory()
 
-    const applyFilter = ({ syncHash = false } = {}) => {
-      const q = (searchInput?.value || "").trim().toLowerCase()
-      chips.forEach((c) => c.classList.toggle("is-active", c.getAttribute("data-cat-filter") === activeCat))
-      cards.forEach((card) => {
-        const catOk = activeCat === "todos" || card.getAttribute("data-category") === activeCat
-        const textOk = !q || (card.getAttribute("data-search") || "").includes(q)
-        card.hidden = !(catOk && textOk)
-      })
-      const copy = HEADER_COPY[activeCat] || HEADER_COPY.todos
-      if (eyebrowEl) eyebrowEl.textContent = copy.eyebrow
-      if (titleEl) titleEl.innerHTML = `${copy.main} <span class="tone-muted">${copy.muted}</span>`
-      if (leadEl) leadEl.textContent = copy.lead
-      if (syncHash) {
-        const targetHash = activeCat === "todos" ? "" : `#${activeCat}`
-        try {
-          if (location.hash !== targetHash) history.replaceState(null, "", targetHash || location.pathname)
-        } catch {
-          if (targetHash) location.hash = targetHash
-        }
+    function applyFilter() {
+      const terms = normalizeSearch(searchInput.value).split(/\s+/).filter(Boolean)
+      let visible = 0
+      for (const chip of chips) {
+        const active = chip.dataset.catFilter === activeCategory
+        chip.classList.toggle("is-active", active)
+        chip.setAttribute("aria-pressed", String(active))
       }
+      cards.forEach((card, index) => {
+        const matchesCategory = activeCategory === "todos" || card.dataset.category === activeCategory
+        card.hidden = !matchesCategory || !terms.every((term) => searchableText[index].includes(term))
+        if (!card.hidden) visible++
+      })
+      empty.hidden = visible > 0
+      resultCount.textContent = visible === 1 ? "1 ferramenta" : `${visible} ferramentas`
     }
 
-    chips.forEach((c) =>
-      c.addEventListener("click", () => {
-        activeCat = c.getAttribute("data-cat-filter") || "todos"
-        applyFilter({ syncHash: true })
-      }),
-    )
-    window.addEventListener("hashchange", () => {
-      activeCat = readHashCat()
-      if (searchInput) searchInput.value = ""
+    function chooseCategory(category) {
+      activeCategory = category
+      const hash = category === "todos" ? "" : `#${category}`
+      if (location.hash !== hash) history.replaceState(null, "", location.href.split("#")[0] + hash)
       applyFilter()
-      window.scrollTo({ top: 0, behavior: "smooth" })
+    }
+
+    for (const chip of chips) chip.addEventListener("click", () => chooseCategory(chip.dataset.catFilter))
+    window.addEventListener("hashchange", () => {
+      activeCategory = readCategory()
+      searchInput.value = ""
+      applyFilter()
     })
-    searchInput?.addEventListener("input", () => applyFilter())
+    searchInput.addEventListener("input", applyFilter)
+    document.getElementById("catalog-clear").addEventListener("click", () => {
+      searchInput.value = ""
+      chooseCategory("todos")
+      searchInput.focus()
+    })
     applyFilter()
   }
   initToolsPage()
@@ -918,21 +883,17 @@
   // =========================================================================
   const changelogMount = document.getElementById("changelog-mount")
   if (changelogMount) {
-    changelogMount.innerHTML = data.changelog
-      .map(
-        (entry) => `
-        <article class="changelog-item">
-          <div class="changelog-meta">
-            <span class="pill-brand mono">v${entry.version}</span>
-            <span>${entry.date}</span>
-            <span>·</span>
-            <span>${entry.tag}</span>
-          </div>
-          <h3>${entry.title}</h3>
-          <ul>${entry.items.map((i) => `<li>${i}</li>`).join("")}</ul>
-        </article>`,
-      )
-      .join("")
+    changelogMount.innerHTML = data.changelog.map((entry, index) => `
+      <details class="guide-release-entry" ${index === 0 ? "open" : ""}>
+        <summary>
+          <span class="guide-symbol">${pageIcon("refresh")}</span>
+          <span>
+            <span class="guide-release-date">v${entry.version} <span>${entry.date}</span></span>
+            <strong>${entry.title}</strong>
+          </span>
+        </summary>
+        <ul>${entry.items.map((item) => `<li>${item}</li>`).join("")}</ul>
+      </details>`).join("")
   }
 
   const faqMount = document.getElementById("faq-mount")
@@ -945,7 +906,20 @@
       refresh: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M8 16H3v5"/></svg>',
       badge: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M7 15h3"/></svg>',
     }
-    faqMount.innerHTML = data.faqs
+    const helpFaqs = [
+      {
+        icon: "cpu",
+        q: "Posso instalar no Mac, no Linux ou em um Windows antigo?",
+        a: "O instalador atual é para Windows 10 ou 11 de 64 bits. Consulte a página de Desempenho para verificar também os requisitos das ferramentas que você quer usar.",
+      },
+      {
+        icon: "refresh",
+        q: "Por que uma ferramenta do catálogo não aparece no meu app?",
+        a: "As ferramentas marcadas como Ciclo 0.7 fazem parte da próxima versão. A página Novidades separa o que está em preparação das versões do canal público.",
+      },
+    ]
+    const faqs = currentPage === "ajuda" ? [...data.faqs, ...helpFaqs] : data.faqs
+    faqMount.innerHTML = faqs
       .map(
         (f) => `
         <details class="faq-item">
@@ -959,6 +933,19 @@
         </details>`,
       )
       .join("")
+    const search = document.getElementById("faq-search")
+    if (search) {
+      const items = [...faqMount.children]
+      const empty = document.getElementById("faq-empty")
+      const searchText = faqs.map((faq) => normalizeSearch(`${faq.q} ${faq.a}`))
+      search.addEventListener("input", () => {
+        const terms = normalizeSearch(search.value).split(/\s+/).filter(Boolean)
+        items.forEach((item, index) => {
+          item.hidden = !terms.every((term) => searchText[index].includes(term))
+        })
+        empty.hidden = items.some((item) => !item.hidden)
+      })
+    }
   }
 
   // Garante rolagem correta para âncoras (#faq, #assinatura, #garantia, etc.) após montar o cabeçalho/conteúdo

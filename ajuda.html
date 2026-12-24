@@ -7,75 +7,50 @@
     <meta name="description" content="Primeiros passos, perguntas frequentes, gerenciamento de assinatura e suporte oficial da P4C." />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./guide-pages.css" />
   </head>
   <body data-page="ajuda">
     <div id="site-header-mount"></div>
 
-    <main>
-      <section class="page-hero">
-        <div class="container">
-          <h1 class="display-h1" style="font-size:clamp(2.1rem,4.4vw,3.4rem)">
-            Ajuda com a P4C
-          </h1>
-          <p class="lead" style="max-width:640px">
-            Saiba como instalar a P4C, gerenciar sua conta e assinatura ou falar com o suporte.
-          </p>
-        </div>
-      </section>
-
-      <section class="section" style="padding-top:12px" id="primeiros-passos">
-        <div class="container">
-          <div class="section-head">
-            <span class="eyebrow">PRIMEIROS PASSOS</span>
-            <h2 class="display-h2">Do download ao primeiro vídeo pronto.</h2>
-          </div>
-
-          <div class="bento-grid">
-            <div class="bento-card span-6">
-              <div>
-                <span class="pillar-kicker mono">PASSO 01</span>
-                <h3>Instale e entre na sua conta</h3>
-                <p>Rode o <span class="mono">P4C Setup.exe</span>, crie sua conta com e-mail (ou entre com Google) e libere seus 14 dias grátis automaticamente.</p>
-              </div>
-            </div>
-            <div class="bento-card span-6">
-              <div>
-                <span class="pillar-kicker mono">PASSO 02</span>
-                <h3>Prepare os motores que você vai usar</h3>
-                <p>Na tela de boas-vindas ou em <strong>Configurações → Computador</strong>, clique em <strong>Instalar</strong> nos recursos desejados (Transcrição, Áudio, Voz e Imagens).</p>
-              </div>
-            </div>
-            <div class="bento-card span-6" id="assinatura">
-              <div>
-                <span class="pillar-kicker mono">CONTA E ASSINATURA</span>
-                <h3>Gerenciar plano, cancelar ou trocar de PC</h3>
-                <p>Abra <strong>Configurações → Assinatura</strong> dentro do app para assinar, aplicar códigos promocionais, gerenciar aparelhos conectados (até 2 PCs) ou abrir o portal de cancelamento.</p>
-              </div>
-            </div>
-            <div class="bento-card span-6">
-              <div>
-                <span class="pillar-kicker mono">SUPORTE DIRETO</span>
-                <h3>Fale com a gente ou envie um relatório seguro</h3>
-                <p>Se algo der erro no app, use <strong>Seu computador → Enviar relatório</strong> (você vê exatamente o que será enviado — sem vídeos, sem chaves e sem seu nome do Windows).</p>
-                <div class="sha-box" style="margin-top:14px">
-                  <span id="support-email-text" class="mono">p4c.suporte@gmail.com</span>
-                  <button type="button" class="btn btn-primary" style="padding:6px 12px;font-size:0.78rem" data-copy-text="support-email-text">Copiar e-mail</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-bordered" id="faq">
-        <div class="container">
-          <div class="section-head section-head-center">
-            <span class="eyebrow">PERGUNTAS FREQUENTES</span>
-            <h2 class="display-h2">Tudo esclarecido antes de baixar.</h2>
-          </div>
+    <main class="guide-page">
+      <header class="container guide-heading">
+        <h1>Ajuda com a P4C</h1>
+        <p>Instale o app, resolva dúvidas sobre sua assinatura ou fale com o suporte.</p>
+        <nav class="guide-jumps" aria-label="Tópicos de ajuda">
+          <a href="#primeiros-passos"><span data-page-icon="download"></span> Começar</a>
+          <a href="#assinatura"><span data-page-icon="badge"></span> Assinatura</a>
+          <a href="#faq"><span data-page-icon="help"></span> Dúvidas</a>
+          <a href="#suporte"><span data-page-icon="mail"></span> Suporte</a>
+        </nav>
+      </header>
+      <div class="container guide-help-grid">
+        <section class="guide-help-section guide-help-start" id="primeiros-passos" aria-labelledby="start-heading">
+          <h2 id="start-heading"><span class="guide-symbol" data-page-icon="download"></span> Primeiros passos</h2>
+          <ol class="guide-steps">
+            <li><strong>Instale e entre na sua conta</strong><p>Baixe a P4C para Windows 10 ou 11 de 64 bits. Crie uma conta com e-mail ou Google para iniciar os 14 dias de teste, se sua conta for elegível.</p></li>
+            <li><strong>Instale os recursos que vai usar</strong><p>Abra <strong>Configurações → Computador</strong> e clique em <strong>Instalar</strong> nos componentes das ferramentas que você quer usar.</p></li>
+          </ol>
+          <div class="guide-help-links"><a href="/download"><span data-page-icon="download"></span> Ir para Downloads</a><a href="/requisitos"><span data-page-icon="monitor"></span> Conferir meu PC</a></div>
+        </section>
+        <section class="guide-help-section" id="assinatura" aria-labelledby="billing-heading">
+          <h2 id="billing-heading"><span class="guide-symbol" data-page-icon="badge"></span> Conta e assinatura</h2>
+          <p>Abra <strong>Configurações → Assinatura</strong> no app para trocar de plano, aplicar um código promocional, gerenciar até dois PCs ou abrir o portal para cancelar.</p>
+          <p class="guide-note">Algumas ferramentas continuam funcionando de graça depois que o teste acabar.</p>
+          <div class="guide-help-links"><a href="/precos">Comparar planos</a></div>
+        </section>
+        <section class="guide-help-section guide-help-faq" id="faq" aria-labelledby="faq-heading">
+          <h2 id="faq-heading"><span class="guide-symbol" data-page-icon="help"></span> Perguntas frequentes</h2>
+          <label class="guide-search faq-search"><span data-page-icon="search"></span><input id="faq-search" type="search" placeholder="Buscar nas perguntas" aria-label="Buscar nas perguntas frequentes" aria-controls="faq-mount" /></label>
+          <p id="faq-empty" role="status" hidden>Nenhuma resposta encontrada. Tente outro termo ou <a href="#suporte">fale com o suporte</a>.</p>
           <div id="faq-mount" class="faq-list"></div>
-        </div>
-      </section>
+        </section>
+        <section class="guide-help-section guide-contact" id="suporte" aria-labelledby="contact-heading">
+          <h2 id="contact-heading"><span class="guide-symbol" data-page-icon="mail"></span> Fale com o suporte</h2>
+          <p>Se o app apresentar um erro, abra <strong>Seu computador → Enviar relatório</strong>. Você pode revisar o conteúdo antes de enviar. O relatório não inclui vídeos, chaves ou seu nome de usuário do Windows.</p>
+          <a class="guide-mail" href="mailto:p4c.suporte@gmail.com" id="support-email-text">p4c.suporte@gmail.com</a>
+          <button type="button" class="btn btn-secondary" data-copy-text="support-email-text"><span data-page-icon="copy"></span><span data-copy-label aria-live="polite">Copiar e-mail</span></button>
+        </section>
+      </div>
     </main>
 
     <div id="site-footer-mount"></div>

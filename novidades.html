@@ -7,26 +7,38 @@
     <meta name="description" content="Acompanhe as atualizações, melhorias de desempenho NVIDIA, áudio, clonagem de voz e correções da P4C." />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./guide-pages.css" />
   </head>
   <body data-page="novidades">
     <div id="site-header-mount"></div>
 
-    <main>
-      <section class="page-hero">
-        <div class="container">
-          <h1 class="display-h1" style="font-size:clamp(2.1rem,4.4vw,3.4rem)">
-            Novidades da P4C
-          </h1>
-          <p class="lead" style="max-width:640px">
-            Veja o que mudou em cada versão. A P4C verifica as atualizações e pode voltar à versão anterior se uma atualização falhar.
-          </p>
+    <main class="guide-page">
+      <header class="container guide-heading">
+        <h1>Novidades da P4C</h1>
+        <p>Acompanhe as ferramentas do próximo ciclo e veja o que já chegou ao instalador público.</p>
+      </header>
+      <section class="container guide-news" aria-labelledby="next-cycle-title">
+        <div class="guide-news-feature">
+          <span class="guide-symbol" data-page-icon="layers"></span>
+          <div>
+            <p class="guide-status">Ciclo 0.7 em preparação para publicação</p>
+            <h2 id="next-cycle-title">Da edição à organização dos arquivos</h2>
+            <p>O catálogo da próxima versão reúne oito ferramentas além das que já aparecem no instalador público.</p>
+          </div>
         </div>
+        <div class="guide-news-links">
+          <a href="/ferramentas#arquivos"><span data-page-icon="folder"></span><span><strong>Arquivos e pastas</strong><small>Comprima, converta, divida e mescle arquivos. Classifique ou analise pastas.</small></span><span data-page-icon="arrow"></span></a>
+          <a href="/ferramentas#criar"><span data-page-icon="palette"></span><span><strong>Identidade visual e rebranding</strong><small>Monte um guia de marca com paleta, tipografia e orientações de uso.</small></span><span data-page-icon="arrow"></span></a>
+          <a href="/ferramentas#voz"><span data-page-icon="avatar"></span><span><strong>Trocar ator por avatar</strong><small>Substitua a pessoa no vídeo com processamento local em uma NVIDIA compatível.</small></span><span data-page-icon="arrow"></span></a>
+        </div>
+        <p class="guide-note"><strong>Também em edição de vídeo.</strong> Revise as legendas manualmente e escolha quais cortes gerados devem receber legendas.</p>
       </section>
-
-      <section class="section" style="padding-top:12px">
-        <div class="container">
-          <div id="changelog-mount" class="changelog-list"></div>
+      <section class="container guide-release" aria-labelledby="release-heading">
+        <div class="guide-release-top">
+          <h2 id="release-heading">Histórico do canal público</h2>
+          <a class="btn btn-secondary" href="/download" data-direct-download><span data-page-icon="download"></span> Baixar para Windows</a>
         </div>
+        <div id="changelog-mount" class="changelog-list"></div>
       </section>
     </main>
 
