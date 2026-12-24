@@ -291,7 +291,6 @@
                     <span>Legendas</span>
                   </span>
                   <span class="tool-showcase-sub">Sincronizadas e prontas para segurar atenção.</span>
-                  <span class="tool-showcase-credit">Entrevista de <a href="https://commons.wikimedia.org/wiki/File:Interview_with_Jimmy_Wales_at_Wikimania_2025_Nairobi.webm">DelwarHossain e Rocky</a>, editada · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
                 </div>
               </article>
             </div>
@@ -573,14 +572,11 @@
               aria-label="Animação interativa conectando placas NVIDIA, AMD e Intel Arc ao motor da P4C"
             ></canvas>
 
-            <!-- Coluna Esquerda: Placas compatíveis (Logos NVIDIA, AMD, Intel Arc) -->
+            <!-- Coluna Esquerda: Placas compatíveis (somente nomes em texto) -->
             <div class="engine-col engine-col--left" aria-label="Placas de vídeo compatíveis">
               <span class="engine-col-label">Placas de vídeo</span>
 
               <button type="button" class="engine-node engine-node--nvidia" data-engine-node="nvidia">
-                <span class="engine-brand-mark engine-hardware-logo" aria-hidden="true">
-                  <img src="./assets/nvidia-press-logo.png" width="51" height="36" alt="" decoding="async" />
-                </span>
                 <span class="engine-node-text">
                   <strong>NVIDIA</strong>
                   <span>Aceleração em tarefas compatíveis</span>
@@ -588,9 +584,6 @@
               </button>
 
               <button type="button" class="engine-node engine-node--amd" data-engine-node="amd">
-                <span class="engine-brand-mark engine-hardware-logo" aria-hidden="true">
-                  <img src="./assets/brands/amd.svg" width="52" height="36" alt="" decoding="async" />
-                </span>
                 <span class="engine-node-text">
                   <strong>AMD</strong>
                   <span>Suporte conforme a ferramenta</span>
@@ -598,9 +591,6 @@
               </button>
 
               <button type="button" class="engine-node engine-node--intel" data-engine-node="intel">
-                <span class="engine-brand-mark engine-hardware-logo" aria-hidden="true">
-                  <img src="./assets/brands/intel-arc.png" width="36" height="36" alt="" loading="lazy" decoding="async" />
-                </span>
                 <span class="engine-node-text">
                   <strong>Intel Arc</strong>
                   <span>Aceleração em desenvolvimento</span>
@@ -666,30 +656,15 @@
             <p id="p4c-engine-detail">O processador atende várias tarefas. Uma placa compatível pode acelerar outras, e conectar um serviço de IA é opcional.</p>
           </div>
 
-          <!-- Faixa limpa de APIs suportadas (sem caixotes, apenas marcas vetoriais sutis) -->
+          <!-- Faixa limpa de APIs suportadas (somente nomes em texto) -->
           <div class="engine-api-strip" aria-label="Contas de IA opcionais conectáveis na P4C">
             <span class="engine-api-caption">Serviços que você pode conectar</span>
             <div class="engine-api-logos">
-              <span class="engine-api-item" role="img" aria-label="OpenAI">
-                <img class="engine-logo-dark" src="./assets/brands/openai-dark.svg" width="82" height="36" alt="" decoding="async" />
-                <img class="engine-logo-light" src="./assets/brands/openai-light.svg" width="82" height="36" alt="" decoding="async" />
-              </span>
-              <span class="engine-api-item">
-                <img src="./assets/brands/gemini.png" width="24" height="24" alt="" decoding="async" />
-                <span>Gemini</span>
-              </span>
-              <span class="engine-api-item" role="img" aria-label="Claude">
-                <img class="engine-logo-dark" src="./assets/brands/claude-dark.svg" width="87" height="26" alt="" decoding="async" />
-                <img class="engine-logo-light" src="./assets/brands/claude-light.svg" width="87" height="26" alt="" decoding="async" />
-              </span>
-              <span class="engine-api-item" role="img" aria-label="OpenRouter">
-                <img class="engine-logo-dark" src="./assets/brands/openrouter-dark.svg" width="105" height="26" alt="" decoding="async" />
-                <img class="engine-logo-light" src="./assets/brands/openrouter-light.svg" width="105" height="26" alt="" decoding="async" />
-              </span>
-              <span class="engine-api-item" role="img" aria-label="ElevenLabs">
-                <img class="engine-logo-dark" src="./assets/brands/elevenlabs-dark.svg" width="100" height="24" alt="" decoding="async" />
-                <img class="engine-logo-light" src="./assets/brands/elevenlabs-light.svg" width="100" height="24" alt="" decoding="async" />
-              </span>
+              <span class="engine-api-item">OpenAI</span>
+              <span class="engine-api-item">Gemini</span>
+              <span class="engine-api-item">Claude</span>
+              <span class="engine-api-item">OpenRouter</span>
+              <span class="engine-api-item">ElevenLabs</span>
             </div>
           </div>
 
@@ -764,17 +739,17 @@
               <button type="button" class="audio-mode-btn" id="audio-treated-tab" role="tab" aria-selected="false" aria-controls="audio-showcase" data-audio-mode="tratado">Tratar áudio</button>
               <button type="button" class="audio-mode-btn" id="audio-isolated-tab" role="tab" aria-selected="false" aria-controls="audio-showcase" data-audio-mode="isolado">Isolar vozes</button>
             </div>
-            <p id="audio-caption" class="audio-example-note" aria-live="polite">Duas pessoas conversam com o ruído do evento ao fundo. Dê play para ouvir o original.</p>
+            <p id="audio-caption" class="audio-example-note" aria-live="polite">Duas pessoas conversam com ruído de fundo. Dê play para ouvir o original.</p>
             <div id="audio-voice-options" class="product-switch audio-voice-options" role="group" aria-label="Escolher a voz isolada" hidden>
-              <button type="button" class="audio-mode-btn" data-audio-voice="voz1" aria-pressed="true" aria-controls="audio-preview">Entrevistador</button>
-              <button type="button" class="audio-mode-btn" data-audio-voice="voz2" aria-pressed="false" aria-controls="audio-preview">Entrevistado</button>
+              <button type="button" class="audio-mode-btn" data-audio-voice="voz1" aria-pressed="true" aria-controls="audio-preview">Participante 1</button>
+              <button type="button" class="audio-mode-btn" data-audio-voice="voz2" aria-pressed="false" aria-controls="audio-preview">Participante 2</button>
             </div>
           </div>
           <figure class="audio-preview" id="audio-showcase" role="tabpanel" aria-labelledby="audio-original-tab" data-active-mode="original">
             <img id="audio-tool-image" src="./assets/product/tratamento-audio.png" width="1100" height="938" loading="lazy" decoding="async"
               alt="Tela da ferramenta Tratamento de áudio da P4C." />
             <video id="audio-preview" controls playsinline preload="metadata" aria-label="Comparação em vídeo com a faixa selecionada" hidden></video>
-            <figcaption><strong id="audio-deck-label">Áudio original</strong> <span id="audio-deck-credit" hidden><a href="https://commons.wikimedia.org/wiki/File:Interview_with_Jimmy_Wales_at_Wikimania_2025_Nairobi.webm">Entrevista de DelwarHossain e Rocky</a>, trecho editado · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption>
+            <figcaption><strong id="audio-deck-label">Áudio original</strong></figcaption>
           </figure>
         </div>
       </section>

@@ -5779,7 +5779,7 @@ html.light .engine-no-gpu-cta:hover {
 #audio-preview {
   display: block;
   width: 100%;
-  aspect-ratio: 120 / 47;
+  aspect-ratio: 16 / 9;
   border: 1px solid var(--border-strong);
   border-radius: 8px;
   background: #121215;
