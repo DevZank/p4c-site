@@ -2,19 +2,13 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>P4C — Estúdio de vídeo com IA no seu computador</title>
     <meta
       name="description"
-      content="Edite vídeos, remova silêncios, gere legendas, trate áudio, isole vozes, escreva roteiros e clone voz direto no seu PC Windows. 14 dias grátis, com ou sem NVIDIA."
+      content="Edite vídeos, remova silêncios, gere legendas, trate áudio, duble e crie vozes direto no seu Windows — compatível com NVIDIA, AMD, Intel e PCs comuns."
     />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body data-page="home">
@@ -22,529 +16,941 @@
     <div id="site-header-mount"></div>
 
     <main>
+      <div class="hero-cinema-wrapper">
       <!-- =================================================================
-           HERO — Screen Studio + Linear + Raycast
+           HERO — Estrutura limpa centralizada + Download direto + Card animado P4C
            ================================================================= -->
       <section class="hero">
         <div class="container">
           <div class="hero-inner">
-            <div class="hero-app-icon" aria-hidden="true">
-              <img src="./assets/Logo.png" alt="" />
-            </div>
-
-            <div class="eyebrow eyebrow-pill">
-              <span class="eyebrow-dot" aria-hidden="true"></span>
-              <span>App desktop para Windows · Processamento 100% local</span>
-            </div>
-
-            <h1 class="display-h1">
-              Edite, crie e finalize vídeos
-              <span class="tone-muted">direto no seu computador.</span>
+            <h1 class="display-h1 hero-title">
+              Edite, legende e crie<br />
+              vídeos em minutos.
             </h1>
 
-            <p class="lead">
-              13 ferramentas de edição, áudio, voz e IA num único aplicativo para Windows.
-              Seus arquivos nunca sobem para a nuvem — e funciona em NVIDIA, AMD Radeon ou sem placa dedicada.
+            <p class="lead hero-lead">
+              Edição automática, áudio limpo, legendas e voz em um só app para Windows.
+              <span class="copy-emphasis">Sem internet nem créditos por minuto.</span>
             </p>
 
-            <div class="hero-cta-row">
-              <a href="/download" class="btn btn-primary btn-lg">
+            <div class="hero-download-stack">
+              <a
+                id="hero-direct-download"
+                href="https://github.com/DevZank/p4c-releases/releases/download/v0.6.4/P4C-Setup-0.6.4.exe"
+                download
+                data-direct-download
+                class="hero-win-btn"
+              >
+                <svg class="hero-win-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <rect x="1" y="1" width="6.2" height="6.2" rx="0.8" />
+                  <rect x="8.8" y="1" width="6.2" height="6.2" rx="0.8" />
+                  <rect x="1" y="8.8" width="6.2" height="6.2" rx="0.8" />
+                  <rect x="8.8" y="8.8" width="6.2" height="6.2" rx="0.8" />
+                </svg>
                 <span>Baixar para Windows</span>
-                <span aria-hidden="true">↓</span>
               </a>
-              <button id="open-intro-video" type="button" class="btn btn-secondary btn-lg">
-                <span aria-hidden="true">▶</span>
-                <span>Assistir demonstração</span>
-              </button>
-            </div>
 
-            <div class="hero-micro mono">
-              <span data-release-version>Versão 0.6.4</span>
-              <span>·</span>
-              <span data-release-size>Windows 10/11 (64-bit)</span>
-              <span>·</span>
-              <span>14 dias grátis sem cartão</span>
-            </div>
-          </div>
-
-          <!-- Palco do Aplicativo (detecta automaticamente intro-p4c.mp4 e tela-*.png em site/media/) -->
-          <div class="stage-wrap">
-            <div class="stage-frame">
-              <div class="stage-bar">
-                <div class="window-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-
-                <div class="stage-tabs" role="tablist" aria-label="Telas do aplicativo P4C">
-                  <button type="button" class="stage-tab is-active" data-stage-tab="inicio">Tela inicial</button>
-                  <button type="button" class="stage-tab" data-stage-tab="edicao">Edição em ação</button>
-                  <button type="button" class="stage-tab" data-stage-tab="computador">Seu computador</button>
-                  <button type="button" class="stage-tab" data-stage-tab="video" hidden>Vídeo (demo)</button>
-                </div>
-
-                <span class="mono" style="font-size:0.74rem;color:var(--success)">● Motor local pronto</span>
-              </div>
-
-              <div class="stage-screen">
-                <!-- Aba 1: Tela inicial real do P4C Studio -->
-                <div data-stage-panel="inicio" id="slot-screen-inicio">
-                  <img
-                    src="./media/tela-inicio-escuro.png"
-                    alt="Tela inicial real do P4C Studio no Windows"
-                    style="width:100%;height:auto;display:block"
-                  />
-                </div>
-
-                <!-- Aba 2: Ferramenta real aberta no P4C -->
-                <div data-stage-panel="edicao" id="slot-screen-ferramenta" hidden>
-                  <img
-                    src="./media/tela-ferramenta.png"
-                    alt="Ferramenta Remover silêncios real do P4C"
-                    style="width:100%;height:auto;display:block"
-                  />
-                </div>
-
-                <!-- Aba 3: Configurações → Computador real do P4C -->
-                <div data-stage-panel="computador" id="slot-screen-computador" hidden>
-                  <img
-                    src="./media/tela-computador.png"
-                    alt="Tela real de Configurações e Computador do P4C"
-                    style="width:100%;height:auto;display:block"
-                  />
-                </div>
-
-                <!-- Aba 4: Vídeo (exibida automaticamente quando site/media/intro-p4c.mp4 for ativado no manifest.json) -->
-                <div data-stage-panel="video" id="hero-video-container" class="stage-video-slot" hidden></div>
-              </div>
-
-              <div class="stage-overlay-cta">
-                <span>Quer saber o desempenho exato na sua máquina antes de baixar?</span>
-                <a href="/requisitos" style="color:var(--brand-strong);font-weight:600">Testar no simulador "Meu PC roda?" →</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           3 PILARES DE CONFIANÇA
-           ================================================================= -->
-      <section class="section" style="padding-top:16px;padding-bottom:72px">
-        <div class="container">
-          <div class="pillars-grid">
-            <div class="pillar-card">
-              <span class="pillar-kicker mono">01 · PRIVACIDADE REAL</span>
-              <h3>Seus vídeos nunca saem do PC</h3>
-              <p>Zero upload de arquivos brutos para servidores de terceiros, zero fila de renderização e funcionamento offline por até 72 horas.</p>
-            </div>
-            <div class="pillar-card">
-              <span class="pillar-kicker mono">02 · QUALQUER WINDOWS</span>
-              <h3>Funciona com ou sem placa NVIDIA</h3>
-              <p>Roda no processador em notebooks e PCs comuns, e ativa aceleração CUDA automaticamente quando detecta placa NVIDIA.</p>
-            </div>
-            <div class="pillar-card">
-              <span class="pillar-kicker mono">03 · ZERO COMPLEXIDADE</span>
-              <h3>Sem Python, sem terminal</h3>
-              <p>Você baixa o instalador e instala cada motor de IA sob demanda em 1 clique, com barra de progresso e retomada de download.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           LABORATÓRIO INTERATIVO ANTES × DEPOIS — Inspirado no Fish Audio
-           ================================================================= -->
-      <section class="section section-bordered" id="demos-interativas">
-        <div class="container">
-          <div class="section-head">
-            <span class="eyebrow">DEMONSTRAÇÃO INTERATIVA · ANTES × DEPOIS</span>
-            <h2 class="display-h2">
-              Teste o resultado na prática
-              <span class="tone-muted">logo nas primeiras dobras.</span>
-            </h2>
-          </div>
-
-          <div id="p4c-interactive-demos" class="demo-lab">
-            <div class="demo-tabs" role="tablist" aria-label="Demonstrações interativas da P4C">
-              <button type="button" class="demo-tab is-active" role="tab" aria-selected="true" data-demo-tab="silencios">
-                Remoção de silêncios
-              </button>
-              <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo-tab="legendas">
-                Legendas personalizadas
-              </button>
-              <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo-tab="narracao">
-                Narração Local v2
-              </button>
-              <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo-tab="identidade">
-                Identidade Visual SVG
-              </button>
-            </div>
-
-            <!-- Painel 1: Remoção de silêncios -->
-            <div data-demo-panel="silencios" class="demo-panel-grid">
-              <div class="demo-stage-box">
-                <div class="demo-controls-row">
-                  <button type="button" class="demo-pill is-active" data-silence-mode="antes">Antes (bruto)</button>
-                  <button type="button" class="demo-pill" data-silence-mode="depois">Depois (P4C)</button>
-                </div>
-                <canvas id="demo-silence-canvas" class="demo-wave-canvas" aria-label="Linha do tempo de áudio antes e depois de remover silêncios"></canvas>
-                <div id="demo-silence-metric" class="mono" style="margin-top:10px;font-size:0.78rem;color:var(--brand-strong)">
-                  14:20 · 4 pausas longas detectadas
-                </div>
-              </div>
-              <div class="demo-copy">
-                <h3>Corte automático de pausas e vícios</h3>
-                <p id="demo-silence-caption">
-                  Antes da P4C: pausas longas em vermelho derrubam a retenção nos primeiros segundos do vídeo.
-                </p>
-                <p class="mono" style="font-size:0.78rem;color:var(--success)">
-                  ● Silero VAD + FFmpeg local · preserva cortes naturais sem estalos
-                </p>
+              <div class="hero-micro mono">
+                <span data-release-version>Versão 0.6.4</span>
+                <span>·</span>
+                <span data-release-size-only>307 MB</span>
               </div>
             </div>
 
-            <!-- Painel 2: Legendas personalizadas -->
-            <div data-demo-panel="legendas" class="demo-panel-grid" hidden>
-              <div class="demo-stage-box">
-                <div class="demo-sub-frame">
-                  <span id="demo-sub-badge" class="demo-sub-badge mono">Depois · Shorts Pop (contorno preto)</span>
-                  <p id="demo-sub-text" class="demo-sub-text" data-preset="pop">
-                    “SEU VÍDEO PRONTO EM MINUTOS NO PC”
-                  </p>
-                </div>
-              </div>
-              <div class="demo-copy">
-                <h3>Prévia exata de fonte, cor, borda e altura</h3>
-                <p>Alterne entre o vídeo sem legenda e os estilos prontos da P4C (também configuráveis pelo Chat do Início).</p>
-                <div class="demo-controls-row">
-                  <button type="button" class="demo-pill" data-sub-mode="antes">Antes (sem legenda)</button>
-                  <button type="button" class="demo-pill is-active" data-sub-mode="depois">Depois (com legenda)</button>
-                </div>
-                <div class="demo-controls-row">
-                  <button type="button" class="demo-pill is-active" data-sub-preset="pop">Shorts Pop</button>
-                  <button type="button" class="demo-pill" data-sub-preset="poppins">Poppins Azul</button>
-                  <button type="button" class="demo-pill" data-sub-preset="clean">Podcast Clean</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Painel 3: Narração Local v2 -->
-            <div data-demo-panel="narracao" class="demo-panel-grid" hidden>
-              <div class="demo-stage-box">
-                <div class="demo-controls-row">
-                  <button type="button" class="demo-pill" data-tts-engine="antes">Antes (robótico)</button>
-                  <button type="button" class="demo-pill is-active" data-tts-engine="kokoro">Kokoro-82M PT-BR</button>
-                  <button type="button" class="demo-pill" data-tts-engine="chatterbox">Chatterbox Expressivo</button>
-                </div>
-                <div class="demo-tts-card">
-                  <span id="demo-tts-summary" class="mono" style="font-size:0.76rem;color:var(--brand-strong)">
-                    Depois · Kokoro-82M ONNX PT-BR (Apache 2.0 · CPU sem placa NVIDIA)
+            <a href="#palco-demo" class="hero-feature-card">
+              <span class="hero-feature-glow" aria-hidden="true"></span>
+              <span class="hero-feature-border" aria-hidden="true"></span>
+              <span class="hero-feature-surface">
+                <span class="hero-feature-icon" aria-hidden="true">
+                  <img src="./assets/Logo.png" alt="" />
+                </span>
+                <span class="hero-feature-copy">
+                  <strong>Veja a P4C por dentro</strong>
+                  <span>
+                    Do vídeo bruto ao pronto em minutos
+                    <span class="hero-feature-arrow" aria-hidden="true">↗</span>
                   </span>
-                  <p id="demo-tts-quote" class="demo-tts-quote">
-                    “Bem-vindo ao canal! Hoje eu vou te mostrar como editar seu vídeo em metade do tempo — direto no PC.”
-                  </p>
-                  <span id="demo-tts-meta" style="font-size:0.8rem;color:var(--fg-muted)">
-                    Vozes nativas PT-BR (Dora, Alex, Santa) · ~340 MB · R$ 0 por caractere
+                </span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SEÇÃO CINEMATOGRÁFICA DO PALCO / VÍDEO
+           1) Cortina "Produza" sobe de baixo para cima sob o header fixo
+           2) Entrada 3D em perspectiva + frase manifesto
+           3) Palco interativo plano com dock (Tela inicial / Edição / PC / Vídeo)
+           4) Saída suave revelando frase ponte para as 4 ferramentas
+           ================================================================= -->
+      <section class="stage-cinema-track" id="palco-demo">
+        <div class="stage-cinema-sticky">
+          <!-- Camada 1: Cortina contrastante que sobe de baixo para cima ("Produza") -->
+          <div class="stage-curtain" id="stage-curtain" aria-hidden="true">
+            <div class="stage-curtain-inner">
+              <div class="stage-curtain-word-wrap">
+                <span class="stage-curtain-word">Produza</span>
+              </div>
+              <p class="stage-curtain-sub">Do vídeo bruto ao pronto, sem complicação.</p>
+            </div>
+          </div>
+
+          <!-- Camada 2: Palco cinematográfico limpo para o vídeo institucional da P4C -->
+          <div class="stage-cinema-viewport">
+            <div class="stage-wrap stage-cinema-stage" id="stage-cinema-stage">
+              <div class="stage-topbar">
+                <div class="stage-topbar-left">
+                  <h2 class="stage-cinema-heading">
+                    Veja a P4C <em class="editorial-italic">em ação.</em>
+                  </h2>
+                </div>
+                <div class="stage-topbar-controls" id="stage-video-controls">
+                  <span class="stage-live-tag mono">
+                    <span class="stage-live-dot" aria-hidden="true"></span>
+                    FILME INSTITUCIONAL · 100% NO PC
                   </span>
+                  <button type="button" class="stage-ctrl-btn stage-sound-btn" id="stage-video-sound" aria-label="Ativar som do vídeo" title="Ativar / silenciar som" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                      <line x1="23" y1="9" x2="17" y2="15" />
+                      <line x1="17" y1="9" x2="23" y2="15" />
+                    </svg>
+                    <span>Som</span>
+                  </button>
+                  <button type="button" class="stage-ctrl-btn" id="stage-video-toggle" aria-label="Pausar ou reproduzir vídeo" title="Pausar / Reproduzir">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+                      <rect x="6" y="5" width="4" height="14" rx="1" />
+                      <rect x="14" y="5" width="4" height="14" rx="1" />
+                    </svg>
+                  </button>
+                  <button type="button" class="stage-ctrl-btn" id="stage-video-restart" aria-label="Reiniciar vídeo do começo" title="Reiniciar vídeo">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                      <path d="M3 3v5h5" />
+                    </svg>
+                  </button>
                 </div>
               </div>
-              <div class="demo-copy">
-                <h3>Narração neural PT-BR sem pagar por caractere</h3>
-                <p>
-                  Escolha entre o modo ultra-rápido (Piper), o neural nativo em CPU (Kokoro-82M) ou sua própria voz
-                  clonada com interpretação expressiva (Chatterbox v2).
-                </p>
-              </div>
-            </div>
 
-            <!-- Painel 4: Identidade Visual em Camadas SVG -->
-            <div data-demo-panel="identidade" class="demo-panel-grid" hidden>
-              <div class="demo-stage-box">
-                <div class="demo-svg-box">
-                  <svg id="demo-brand-svg" width="260" height="150" viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Exemplo de logo vetorial em camadas editáveis">
-                    <rect id="layer-bg" x="8" y="8" width="244" height="134" rx="20" fill="#2b1912" />
-                    <path id="layer-symbol" d="M54 96 C54 62, 86 44, 110 68 C88 74, 82 92, 108 104 C82 114, 54 108, 54 96 Z" fill="#f59e0b" />
-                    <circle id="layer-accent" cx="98" cy="54" r="10" fill="#fff3e0" />
-                    <text id="layer-text" x="128" y="84" font-family="Geist, sans-serif" font-weight="700" font-size="22" fill="#fff3e0">MARCA</text>
-                  </svg>
-                </div>
-                <div id="demo-brand-palette" class="mono" style="margin-top:10px;font-size:0.75rem;color:var(--fg-muted)">
-                  Padaria Trigo &amp; Brasa · #2B1912 / #F59E0B / #FFF3E0
-                </div>
-              </div>
-              <div class="demo-copy">
-                <h3>SVG com camadas separadas para Figma, Illustrator e Photoshop</h3>
-                <p>Clique nas camadas abaixo para ligar/desligar cada grupo vetorial e teste trocas de paleta HEX:</p>
-                <div class="demo-controls-row">
-                  <button type="button" class="demo-layer-pill" aria-pressed="true" data-svg-layer="layer-bg">Camada: Fundo</button>
-                  <button type="button" class="demo-layer-pill" aria-pressed="true" data-svg-layer="layer-symbol">Camada: Símbolo</button>
-                  <button type="button" class="demo-layer-pill" aria-pressed="true" data-svg-layer="layer-accent">Camada: Destaque</button>
-                  <button type="button" class="demo-layer-pill" aria-pressed="true" data-svg-layer="layer-text">Camada: Tipografia</button>
-                </div>
-                <div class="demo-controls-row">
-                  <button type="button" class="demo-pill is-active" data-brand-palette="padaria">Padaria</button>
-                  <button type="button" class="demo-pill" data-brand-palette="tech">Tech Studio</button>
-                  <button type="button" class="demo-pill" data-brand-palette="barbearia">Barbearia</button>
+              <div class="stage-frame stage-frame--cinema">
+                <div class="stage-canvas stage-canvas--full">
+                  <div class="stage-window stage-window--full">
+                    <div class="stage-screen stage-screen--full">
+                      <div class="stage-panel" data-stage-panel="inicio" id="slot-screen-inicio">
+                        <video
+                          id="p4c-intro-video"
+                          src="./media/intro-p4c.mp4?v=20261224b"
+                          poster="./media/intro-poster.png?v=20261224b"
+                          autoplay
+                          muted
+                          loop
+                          playsinline
+                          preload="metadata"
+                          style="width:100%;height:auto;display:block"
+                        ></video>
+                      </div>
+                      <div class="stage-video-progress" aria-hidden="true">
+                        <span id="stage-video-progress-bar"></span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
+
+              <p class="stage-caption" id="stage-caption">
+                <strong id="stage-caption-title">Peça do seu jeito.</strong>
+                <span id="stage-caption-desc">Edição, áudio de estúdio, legendas, dublagem e fluxos automáticos no mesmo app.</span>
+              </p>
             </div>
           </div>
         </div>
       </section>
+      </div>
 
       <!-- =================================================================
-           COMPARADOR DE ÁUDIO ANTES × DEPOIS — Inspirado no Screen Studio
+           COMPARAÇÃO DE EDIÇÃO — Captura da interface da P4C
            ================================================================= -->
-      <section class="section section-bordered">
+      <section class="section p4c-band p4c-band--paper" id="antes-depois">
         <div class="container">
-          <div id="audio-showcase" class="audio-showcase">
-            <span class="eyebrow" style="color:#ff8c57">OUÇA A DIFERENÇA ANTES DE BAIXAR</span>
-            <h2 class="display-h2" style="color:#ffffff;margin-bottom:28px">
-              Voz limpa e separada,<br />
-              <span style="color:#9a9aa3">processada no seu PC.</span>
-            </h2>
-
-            <div class="audio-ring-wrap">
-              <div class="audio-ring" aria-hidden="true"></div>
-              <button id="audio-play-btn" class="audio-play-btn" type="button" aria-label="Reproduzir demonstração de áudio">▶</button>
-            </div>
-
-            <div class="audio-segmented" role="tablist" aria-label="Modo de comparação de áudio">
-              <button type="button" class="audio-mode-btn is-active" data-audio-mode="original">Áudio original</button>
-              <button type="button" class="audio-mode-btn" data-audio-mode="tratado">Tratamento de áudio</button>
-              <button type="button" class="audio-mode-btn" data-audio-mode="isolado">Voz isolada</button>
-            </div>
-
-            <p id="audio-caption" class="audio-caption">
-              Microfone original da gravação — com ruído de ventilador, eco da sala e vozes misturadas.
-            </p>
-            <p id="audio-subnote" class="audio-subnote">
-              Prévia sonora ilustrativa · coloque seus MP3 reais em <span class="mono">site/media/</span> para tocar suas gravações originais e tratadas.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           FLUXO COMPLETO EM 4 ETAPAS — Inspirado no Descript
-           ================================================================= -->
-      <section class="section section-bordered">
-        <div class="container">
-          <div class="section-head">
-            <span class="eyebrow">FLUXO DE PRODUÇÃO</span>
-            <h2 class="display-h2">
-              Do assunto em alta ao vídeo pronto.
-              <span class="tone-muted">Sem pular entre cinco assinaturas.</span>
-            </h2>
-          </div>
-
-          <div class="workflow-pills" role="tablist" aria-label="Etapas de produção no P4C">
-            <button type="button" class="workflow-pill is-active" data-workflow="planejar"><span class="mono">01</span> Planejar</button>
-            <button type="button" class="workflow-pill" data-workflow="produzir"><span class="mono">02</span> Produzir</button>
-            <button type="button" class="workflow-pill" data-workflow="editar"><span class="mono">03</span> Editar</button>
-            <button type="button" class="workflow-pill" data-workflow="publicar"><span class="mono">04</span> Publicar</button>
-          </div>
-
-          <div class="workflow-stage">
+          <div class="product-heading compare-heading">
             <div>
-              <span id="wf-step" class="workflow-step-num mono">ETAPA 01 · PLANEJAR</span>
-              <h3 id="wf-title">Descubra o tema e escreva o roteiro sem travar</h3>
-              <p id="wf-desc"></p>
-              <div id="wf-tags" class="tag-list"></div>
-              <div id="wf-metric" class="mono" style="font-size:0.8rem;color:var(--brand-strong)"></div>
+              <h2 class="chaos-title">Cinco sites abertos. Ou <em class="editorial-italic">um só programa</em> no seu PC.</h2>
+              <p class="chaos-lead">Corte pausas, limpe o áudio e coloque legenda na mesma gravação.</p>
             </div>
-            <div id="wf-visual" class="workflow-visual"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           BENTO GRID DE ENGENHARIA & CONFIANÇA — Inspirado no Linear & ElevenLabs
-           ================================================================= -->
-      <section class="section section-bordered">
-        <div class="container">
-          <div class="section-head">
-            <span class="eyebrow">FEITO PARA RODAR DE VERDADE</span>
-            <h2 class="display-h2">
-              Arquitetura de software sério.
-              <span class="tone-muted">Construído para não te deixar na mão no meio de um vídeo.</span>
-            </h2>
+            <div class="product-switch" role="tablist" aria-label="Comparar a edição">
+              <button type="button" role="tab" id="compare-before-tab" aria-selected="false" aria-controls="compare-before" data-chaos-mode="antes">Em vários sites</button>
+              <button type="button" role="tab" id="compare-app-tab" aria-selected="true" aria-controls="compare-app" data-chaos-mode="p4c">Na P4C</button>
+            </div>
           </div>
 
-          <div class="bento-grid">
-            <div class="bento-card span-7">
-              <div>
-                <h3>Atualizações por partes com volta automática</h3>
-                <p>Quando sai uma melhoria, o P4C baixa apenas o que mudou (telas, app ou motor), confere a assinatura Ed25519 e — se algo não abrir direito — volta sozinho para a versão anterior sem tocar nos seus trabalhos.</p>
+          <div id="p4c-comparison" data-mode="p4c">
+            <figure id="compare-app" class="compare-app" role="tabpanel" aria-labelledby="compare-app-tab">
+              <div class="compare-screen">
+                <img src="./assets/product/conversa-p4c.png" width="1100" height="792" loading="lazy" decoding="async"
+                  alt="Tela da P4C com a mesma gravação nas etapas concluídas Remover silêncios e Legenda automática." />
               </div>
-              <div class="bento-ui">
-                <div class="bento-row"><span>Assinatura criptográfica do canal</span><span class="pill-ok">Ed25519 + SHA-256</span></div>
-                <div class="bento-row"><span>Recuperação automática se falhar</span><span class="pill-ok">Rollback ativo</span></div>
-                <div class="bento-row"><span>Seus projetos e biblioteca local</span><span class="pill-brand">100% preservados</span></div>
-              </div>
-            </div>
-
-            <div class="bento-card span-5">
-              <div>
-                <h3>Suas chaves de API, criptografadas</h3>
-                <p>Use o modo 100% local ou conecte suas próprias chaves (OpenAI, ElevenLabs, YouTube). Elas ficam protegidas pelo próprio Windows (DPAPI) — nunca em texto aberto.</p>
-              </div>
-              <div class="bento-ui">
-                <div class="bento-row"><span>Modo local (sem créditos extras)</span><span class="pill-ok">Incluído</span></div>
-                <div class="bento-row"><span>Armazenamento de chaves</span><span class="mono" style="font-size:0.76rem;color:var(--fg-muted)">Windows DPAPI</span></div>
-              </div>
-            </div>
-
-            <div class="bento-card span-5">
-              <div>
-                <h3>Aceleração NVIDIA inteligente</h3>
-                <p>Detecta automaticamente a geração da sua placa (incluindo RTX série 50 com CUDA 12.8) e preserva o fallback em CPU se não houver GPU.</p>
-              </div>
-              <div class="bento-ui">
-                <div class="bento-row"><span>RTX 50 (Blackwell)</span><span class="pill-ok">CUDA 12.8</span></div>
-                <div class="bento-row"><span>RTX 20 / 30 / 40</span><span class="pill-ok">CUDA 12.4</span></div>
-                <div class="bento-row"><span>Sem placa NVIDIA</span><span class="pill-brand">CPU otimizada</span></div>
-              </div>
-            </div>
-
-            <div class="bento-card span-7">
-              <div>
-                <h3>Instalação sob demanda — sem entupir seu disco</h3>
-                <p>O instalador inicial é enxuto. Cada motor opcional (Whisper, Áudio, Clonagem, ComfyUI) só ocupa espaço se você clicar para instalar — e checa o espaço livre antes de começar.</p>
-              </div>
-              <div class="bento-ui">
-                <div class="bento-row"><span>Download interrompido se a internet cair</span><span class="pill-ok">Continua de onde parou</span></div>
-                <div class="bento-row"><span>Verificação de integridade antes de ativar</span><span class="pill-ok">Hash por arquivo</span></div>
-                <div class="bento-row"><span>Simule antes de baixar</span><a href="/requisitos" style="color:var(--brand-strong);font-weight:600">Abrir simulador →</a></div>
-              </div>
+              <figcaption>
+                <strong>Uma gravação, na mesma conversa.</strong>
+                <span>Na tela da P4C, a legenda usa o vídeo que já passou pela remoção de silêncios.</span>
+                <a href="./assets/product/conversa-p4c.png" target="_blank" rel="noopener">Ampliar a captura</a>
+              </figcaption>
+            </figure>
+            <div id="compare-before" class="compare-before" role="tabpanel" aria-labelledby="compare-before-tab" hidden>
+              <p id="chaos-m1-val">O mesmo vídeo vai de um serviço para outro.</p>
+              <ol>
+                <li><strong>Corte as pausas</strong><span>Exporte a gravação com os trechos aproveitados.</span></li>
+                <li><strong>Limpe o áudio</strong><span>Abra o vídeo exportado em outro serviço.</span></li>
+                <li><strong>Gere as legendas</strong><span>Envie a versão tratada e baixe o resultado.</span></li>
+              </ol>
             </div>
           </div>
         </div>
       </section>
 
       <!-- =================================================================
-           CATÁLOGO DE 13 FERRAMENTAS POR ABAS — Inspirado no Screen Studio
+           CHAT DA P4C — Exemplos de pedidos e ordem de edição
            ================================================================= -->
-      <section class="section section-bordered" id="ferramentas">
-        <div class="container">
-          <div class="section-head">
-            <span class="eyebrow">13 FERRAMENTAS INTEGRADAS</span>
-            <h2 class="display-h2">
-              Tudo isso já incluído.
-              <span class="tone-muted">Sem módulos "em breve" travando sua compra.</span>
-            </h2>
-          </div>
-
-          <div class="filter-bar">
-            <div class="filter-chips" role="group" aria-label="Filtrar ferramentas">
-              <button type="button" class="filter-chip is-active" data-home-filter="todos">Todas (13)</button>
-              <button type="button" class="filter-chip" data-home-filter="editar">Edição de vídeo (6)</button>
-              <button type="button" class="filter-chip" data-home-filter="criar">Criação com IA (2)</button>
-              <button type="button" class="filter-chip" data-home-filter="publicar">Publicação (2)</button>
-              <button type="button" class="filter-chip" data-home-filter="voz">Voz (3)</button>
+      <section class="section p4c-band p4c-band--open" id="como-funciona">
+        <div class="container product-split chat-workbench">
+          <div class="product-heading">
+            <h2>Não precisa saber editar. É só pedir o que quer.</h2>
+            <p>Anexe uma gravação e descreva o resultado no Chat da P4C. Você pode revisar as etapas antes de começar.</p>
+            <div class="request-options product-switch" role="tablist" aria-label="Escolher um exemplo de pedido">
+              <button type="button" class="chat-sim-preset" id="request-podcast" role="tab" aria-selected="true" aria-controls="p4c-chat-sim" data-chat-preset="podcast">Editar um podcast</button>
+              <button type="button" class="chat-sim-preset" id="request-dark" role="tab" aria-selected="false" aria-controls="p4c-chat-sim" data-chat-preset="dark">Criar um vídeo narrado</button>
+              <button type="button" class="chat-sim-preset" id="request-global" role="tab" aria-selected="false" aria-controls="p4c-chat-sim" data-chat-preset="global">Dublar uma gravação</button>
             </div>
-            <a href="/ferramentas" class="btn btn-ghost">Ver detalhes técnicos e requisitos →</a>
           </div>
 
-          <div id="home-tools-grid" class="tools-grid"></div>
+          <div class="request-sheet" id="p4c-chat-sim" role="tabpanel" aria-labelledby="request-podcast" aria-live="polite">
+            <blockquote id="chat-sim-prompt">“Tira as pausas, limpa o áudio e me dá cinco cortes legendados.”</blockquote>
+            <h3>Ordem de edição</h3>
+            <ol id="chat-sim-steps">
+              <li>Remover silêncios do episódio</li>
+              <li>Tratar o áudio da gravação</li>
+              <li>Criar cinco cortes verticais com legenda</li>
+            </ol>
+            <p id="chat-sim-result">Resultado esperado: cinco vídeos 9:16, prontos para revisar.</p>
+          </div>
         </div>
       </section>
 
       <!-- =================================================================
-           PREÇOS "TUDO INCLUÍDO" — Inspirado no Screen Studio
+           FERRAMENTAS EM DESTAQUE — Galeria Editorial 1:1 + Ícones 3D Parallax
            ================================================================= -->
-      <section class="section section-bordered" id="planos">
+      <section class="section tools-showcase-section p4c-band p4c-band--matte" id="ferramentas-destaque">
         <div class="container">
-          <div class="section-head section-head-center">
-            <span class="eyebrow">PLANOS</span>
-            <h2 class="display-h2">
-              Tudo incluído.
-              <span class="tone-muted">Escolha só como prefere pagar.</span>
-            </h2>
-            <p class="lead">Comece com <strong>14 dias grátis</strong> ao criar sua conta — todas as 13 ferramentas liberadas desde o primeiro dia.</p>
-          </div>
-
-          <div class="pricing-grid">
-            <div class="plan-card is-featured">
-              <span class="plan-tag">Economize ~25%</span>
-              <div>
-                <h3 style="margin:0;font-size:1.15rem">Anual à vista</h3>
-                <div class="plan-price">
-                  <strong>R$ 312,90</strong>
-                  <span>/ano</span>
+          <div class="tools-editorial-grid">
+            <!-- Coluna Esquerda (Cards 1 e 3) -->
+            <div class="tools-editorial-col tools-editorial-col--left">
+              <!-- Card 1: Remover silêncios -->
+              <article class="tool-showcase-item" data-tool-item="silencios">
+                <div class="tool-square-stage">
+                  <div class="tool-square-media tool-square-media--silencios" id="slot-tool-video-silencios">
+                    <div class="tool-square-fallback" aria-hidden="true">
+                      <span class="tool-fallback-kicker mono">EDIÇÃO AUTOMÁTICA</span>
+                      <div class="tool-fallback-wave">
+                        <span style="height:34%"></span><span style="height:78%"></span><span style="height:56%"></span>
+                        <span class="is-cut" style="height:14%"></span><span class="is-cut" style="height:12%"></span>
+                        <span style="height:88%"></span><span style="height:64%"></span><span style="height:42%"></span>
+                        <span class="is-cut" style="height:12%"></span>
+                        <span style="height:92%"></span><span style="height:70%"></span><span style="height:48%"></span>
+                      </div>
+                      <strong class="tool-fallback-title">Remover<br />silêncios</strong>
+                    </div>
+                  </div>
+                  <div
+                    class="tool-float-3d tool-float-3d--bottom-left"
+                    data-parallax-speed="-68"
+                    data-parallax-rot="-9"
+                    data-parallax-x="-10"
+                    aria-hidden="true"
+                  >
+                    <img src="./assets/tools-3d/tesoura-3d.png" alt="" loading="lazy" />
+                  </div>
                 </div>
-                <p style="margin:0;font-size:0.88rem;color:var(--fg-muted)">Equivale a ~R$ 26,08/mês · pagamento único no Cartão ou Pix.</p>
-              </div>
-
-              <ul class="plan-list">
-                <li>Todas as 13 ferramentas liberadas, sem limite de uso local</li>
-                <li>Sem renovação automática surpresa</li>
-                <li>Renovar antes de vencer soma 365 dias ao saldo atual</li>
-                <li>Até 2 computadores por conta · funciona sem internet por até 3 dias</li>
-              </ul>
-
-              <a href="/download" class="btn btn-primary btn-lg">Baixar e testar 14 dias grátis</a>
-            </div>
-
-            <div class="plan-card">
-              <div>
-                <h3 style="margin:0;font-size:1.15rem">Mensal</h3>
-                <div class="plan-price">
-                  <strong>R$ 35,00</strong>
-                  <span>/mês</span>
+                <div class="tool-showcase-meta tool-showcase-meta--right">
+                  <span class="tool-showcase-tag">
+                    <svg class="tool-meta-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" />
+                      <path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12" />
+                    </svg>
+                    <span>Remover silêncios</span>
+                  </span>
+                  <span class="tool-showcase-sub">Corta pausas mortas e dá ritmo na hora.</span>
                 </div>
-                <p style="margin:0;font-size:0.88rem;color:var(--fg-muted)">Sem fidelidade. Cancele quando quiser direto pelo painel.</p>
+              </article>
+
+              <!-- Card 3: Legendas -->
+              <article class="tool-showcase-item" data-tool-item="legendas">
+                <div class="tool-square-stage">
+                  <div class="tool-square-media tool-square-media--legendas" id="slot-tool-video-legendas">
+                    <div class="tool-square-fallback" aria-hidden="true">
+                      <span class="tool-fallback-kicker mono">RETENÇÃO &amp; ESTILO</span>
+                      <div class="tool-fallback-subline">
+                        <span>“SEU VÍDEO PRONTO”</span>
+                      </div>
+                      <strong class="tool-fallback-title">Legendas</strong>
+                    </div>
+                  </div>
+                  <div
+                    class="tool-float-3d tool-float-3d--bottom-left-wide"
+                    data-parallax-speed="-74"
+                    data-parallax-rot="8"
+                    data-parallax-x="-12"
+                    aria-hidden="true"
+                  >
+                    <img src="./assets/tools-3d/legendas-3d.png" alt="" loading="lazy" />
+                  </div>
+                </div>
+                <div class="tool-showcase-meta tool-showcase-meta--right">
+                  <span class="tool-showcase-tag">
+                    <svg class="tool-meta-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="5" width="20" height="14" rx="2" />
+                      <path d="M7 13h4M14 13h3M7 16h10" />
+                    </svg>
+                    <span>Legendas</span>
+                  </span>
+                  <span class="tool-showcase-sub">Sincronizadas e prontas para segurar atenção.</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Coluna Direita (Introdução editorial + Cards 2 e 4) -->
+            <div class="tools-editorial-col tools-editorial-col--right">
+              <div class="tools-editorial-intro">
+                <h2 class="tools-editorial-heading">
+                  O trabalho chato, <em class="editorial-italic">feito sozinho.</em>
+                </h2>
+                <p class="tools-editorial-copy">
+                  Quatro ferramentas que cortam horas da sua edição.
+                </p>
               </div>
 
-              <ul class="plan-list">
-                <li>Todas as 13 ferramentas liberadas, sem limite de uso local</li>
-                <li>Cancelamento em poucos cliques pelo painel da assinatura</li>
-                <li>Todas as atualizações e correções incluídas</li>
-                <li>Até 2 computadores por conta · funciona sem internet por até 3 dias</li>
-              </ul>
+              <!-- Card 2: Cortes -->
+              <article class="tool-showcase-item" data-tool-item="cortes">
+                <div class="tool-square-stage">
+                  <div class="tool-square-media tool-square-media--cortes" id="slot-tool-video-cortes">
+                    <div class="tool-square-fallback" aria-hidden="true">
+                      <span class="tool-fallback-kicker mono">RECORTE INTELIGENTE</span>
+                      <div class="tool-fallback-frame">
+                        <span class="mono">9:16 · AUTO</span>
+                      </div>
+                      <strong class="tool-fallback-title">Cortes</strong>
+                    </div>
+                  </div>
+                  <div
+                    class="tool-float-3d tool-float-3d--left-edge"
+                    data-parallax-speed="-78"
+                    data-parallax-rot="-11"
+                    data-parallax-x="10"
+                    aria-hidden="true"
+                  >
+                    <img src="./assets/tools-3d/cortes-3d.png" alt="" loading="lazy" />
+                  </div>
+                </div>
+                <div class="tool-showcase-meta tool-showcase-meta--right">
+                  <span class="tool-showcase-tag">
+                    <svg class="tool-meta-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="7" y="2.5" width="10" height="19" rx="2" />
+                      <path d="M11 18h2" />
+                    </svg>
+                    <span>Cortes automáticos</span>
+                  </span>
+                  <span class="tool-showcase-sub">Vídeos longos viram clipes prontos para Reels, Shorts e TikTok.</span>
+                </div>
+              </article>
 
-              <a href="/download" class="btn btn-secondary btn-lg">Começar teste grátis</a>
+              <!-- Card 4: Tratamento de áudio -->
+              <article class="tool-showcase-item" data-tool-item="audio">
+                <div class="tool-square-stage">
+                  <div class="tool-square-media tool-square-media--audio" id="slot-tool-video-audio">
+                    <div class="tool-square-fallback" aria-hidden="true">
+                      <span class="tool-fallback-kicker mono">ESTÚDIO DE VOZ</span>
+                      <div class="tool-fallback-rings">
+                        <span></span><span></span><span></span>
+                      </div>
+                      <strong class="tool-fallback-title">Tratamento<br />de áudio</strong>
+                    </div>
+                  </div>
+                  <div
+                    class="tool-float-3d tool-float-3d--bottom-right"
+                    data-parallax-speed="-72"
+                    data-parallax-rot="10"
+                    data-parallax-x="12"
+                    aria-hidden="true"
+                  >
+                    <img src="./assets/tools-3d/audio-3d.png" alt="" loading="lazy" />
+                  </div>
+                </div>
+                <div class="tool-showcase-meta">
+                  <span class="tool-showcase-tag">
+                    <svg class="tool-meta-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3" />
+                    </svg>
+                    <span>Tratamento de áudio</span>
+                  </span>
+                  <span class="tool-showcase-sub">Tira ventilador, eco e chiado. Voz com som de estúdio.</span>
+                </div>
+              </article>
             </div>
-          </div>
-
-          <div class="guarantees-strip">
-            <div class="guarantee-box"><strong>14 dias grátis</strong><span>Sem cadastrar cartão</span></div>
-            <div class="guarantee-box"><strong>7 dias de garantia</strong><span>Reembolso integral</span></div>
-            <div class="guarantee-box"><strong>Até 2 PCs</strong><span>Na mesma conta</span></div>
-            <div class="guarantee-box"><strong>Funciona sem internet</strong><span>Até 3 dias offline entre validações</span></div>
           </div>
         </div>
       </section>
 
       <!-- =================================================================
-           FAQ + CTA FINAL
+           ALCANCE GLOBAL — Globo 3D Pontilhado em Canvas (Tradução, Legendas & Dublagem)
            ================================================================= -->
-      <section class="section section-bordered">
+      <section class="section global-voice-section p4c-band p4c-band--open" id="alcance-global">
         <div class="container">
-          <div class="section-head section-head-center">
-            <span class="eyebrow">DÚVIDAS FREQUENTES</span>
-            <h2 class="display-h2">Respostas diretas antes de instalar.</h2>
-          </div>
+          <div class="global-voice-grid">
+            <div class="global-voice-copy">
+              <h2 class="global-voice-title">
+                Grave em português.<br />
+                Fale com o <em class="editorial-italic">mundo inteiro.</em>
+              </h2>
+              <p class="global-voice-lead">
+                Traduza, legende e duble o mesmo vídeo para vários idiomas, <span class="copy-emphasis">sem precisar regravar nada.</span>
+              </p>
 
-          <div id="faq-mount" class="faq-list"></div>
+              <div class="global-lang-pills" role="tablist" aria-label="Idiomas suportados pela P4C">
+                <button type="button" class="global-flag-btn" role="tab" aria-selected="false" aria-label="Português (Brasil)" title="Português (Brasil)" data-globe-lang="pt">
+                  <svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true">
+                    <rect width="24" height="16" fill="#009c3b" />
+                    <polygon points="12,1.6 22,8 12,14.4 2,8" fill="#ffdf00" />
+                    <circle cx="12" cy="8" r="3.4" fill="#002776" />
+                    <path d="M9.1 7.5c2-.7 4.2-.3 5.9 1" stroke="#ffffff" stroke-width="0.9" fill="none" />
+                  </svg>
+                </button>
+                <button type="button" class="global-flag-btn is-active" role="tab" aria-selected="true" aria-label="Inglês (Estados Unidos)" title="Inglês (Estados Unidos)" data-globe-lang="en">
+                  <svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true">
+                    <rect width="24" height="16" fill="#ffffff" />
+                    <path d="M0 0h24v1.6H0zm0 3.2h24v1.6H0zm0 3.2h24v1.6H0zm0 3.2h24v1.6H0zm0 3.2h24v1.6H0zm0 2.4h24v0.8H0z" fill="#b91c1c" />
+                    <rect width="10.5" height="8.6" fill="#1d4ed8" />
+                  </svg>
+                </button>
+                <button type="button" class="global-flag-btn" role="tab" aria-selected="false" aria-label="Espanhol" title="Espanhol" data-globe-lang="es">
+                  <svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true">
+                    <rect width="24" height="16" fill="#c8102e" />
+                    <rect y="4" width="24" height="8" fill="#facc15" />
+                  </svg>
+                </button>
+                <button type="button" class="global-flag-btn" role="tab" aria-selected="false" aria-label="Francês" title="Francês" data-globe-lang="fr">
+                  <svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true">
+                    <rect width="8" height="16" fill="#1d4ed8" />
+                    <rect x="8" width="8" height="16" fill="#ffffff" />
+                    <rect x="16" width="8" height="16" fill="#dc2626" />
+                  </svg>
+                </button>
+                <button type="button" class="global-flag-btn" role="tab" aria-selected="false" aria-label="Alemão" title="Alemão" data-globe-lang="de">
+                  <svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true">
+                    <rect width="24" height="5.34" fill="#111111" />
+                    <rect y="5.33" width="24" height="5.34" fill="#dc2626" />
+                    <rect y="10.66" width="24" height="5.34" fill="#facc15" />
+                  </svg>
+                </button>
+                <button type="button" class="global-flag-btn" role="tab" aria-selected="false" aria-label="Japonês" title="Japonês" data-globe-lang="ja">
+                  <svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true">
+                    <rect width="24" height="16" fill="#ffffff" />
+                    <circle cx="12" cy="8" r="4.3" fill="#dc2626" />
+                  </svg>
+                </button>
+                <button type="button" class="global-flag-btn" role="tab" aria-selected="false" aria-label="Coreano" title="Coreano" data-globe-lang="ko">
+                  <svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true">
+                    <rect width="24" height="16" fill="#ffffff" />
+                    <circle cx="12" cy="8" r="3.8" fill="#dc2626" />
+                    <path d="M8.2 8a3.8 3.8 0 0 0 7.6 0a1.9 1.9 0 0 1-3.8 0a1.9 1.9 0 0 0-3.8 0z" fill="#1d4ed8" />
+                    <path d="M5 4.2l1.8-1.4M19 4.2l-1.8-1.4M5 11.8l1.8 1.4M19 11.8l-1.8 1.4" stroke="#111111" stroke-width="1.2" stroke-linecap="round" />
+                  </svg>
+                </button>
+                <button type="button" class="global-flag-btn" role="tab" aria-selected="false" aria-label="Italiano" title="Italiano" data-globe-lang="it">
+                  <svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true">
+                    <rect width="8" height="16" fill="#16a34a" />
+                    <rect x="8" width="8" height="16" fill="#ffffff" />
+                    <rect x="16" width="8" height="16" fill="#dc2626" />
+                  </svg>
+                </button>
+              </div>
+            </div>
 
-          <div style="text-align:center;margin-top:24px">
-            <a href="/ajuda" class="btn btn-ghost">Ver central de ajuda completa →</a>
+            <div class="global-globe-stage">
+              <div class="global-globe-canvas-wrap">
+                <canvas
+                  id="p4c-globe-canvas"
+                  class="global-globe-canvas"
+                  aria-label="Globo 3D interativo mostrando tradução, legendas e dublagem da P4C para vários idiomas"
+                ></canvas>
+              </div>
+              <p class="globe-drag-instruction">Arraste o globo</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="section" style="padding-top:16px">
+      <!-- =================================================================
+           FLUXOS · EXCLUSIVO PRO — Prancheta Técnica em Papel + CTA Pro
+           ================================================================= -->
+      <section class="section flows-section p4c-band p4c-band--paper-grid" id="fluxos-pro">
         <div class="container">
-          <div class="final-cta">
-            <span class="eyebrow">PRONTO PARA PRODUZIR MAIS RÁPIDO?</span>
-            <h2 class="display-h2" style="margin-bottom:14px">Teste o P4C no seu PC por 14 dias.</h2>
-            <p class="lead" style="max-width:560px;margin:0 auto 28px">
-              Baixe o instalador para Windows, crie sua conta e experimente todas as ferramentas localmente — sem compromisso.
+          <div class="flows-head flows-head--editorial">
+            <div class="flows-head-left">
+              <span class="flows-pro-badge mono">
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+                <span>EXCLUSIVO PRO</span>
+              </span>
+              <h2 class="flows-title">
+                Monte o fluxo uma vez. Rode no <em class="editorial-italic">piloto automático.</em>
+              </h2>
+              <p class="flows-lead">
+                Conecte blocos na tela e deixe a P4C processar uma pasta inteira sozinha.
+              </p>
+            </div>
+
+            <div class="flows-recipes" role="tablist" aria-label="Exemplos de Fluxos automáticos do plano Pro">
+              <button type="button" class="flows-recipe-btn is-active" role="tab" aria-selected="true" data-flow-recipe="cortes">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="6" cy="6" r="3" />
+                  <circle cx="6" cy="18" r="3" />
+                  <path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12" />
+                </svg>
+                <span>Fábrica de Cortes</span>
+              </button>
+              <button type="button" class="flows-recipe-btn" role="tab" aria-selected="false" data-flow-recipe="dark">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+                <span>Canal Dark Automático</span>
+              </button>
+              <button type="button" class="flows-recipe-btn" role="tab" aria-selected="false" data-flow-recipe="global">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                </svg>
+                <span>Pacote Global</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flows-canvas-stage">
+            <canvas
+              id="p4c-flows-canvas"
+              class="flows-canvas"
+              aria-label="Animação interativa de Fluxos do plano Pro conectando etapas automáticas de edição, voz, imagens e tradução em cadeia"
+            ></canvas>
+          </div>
+
+          <div class="flows-pro-bar">
+            <div class="flows-pro-bar-copy">
+              <span class="flows-pro-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+              </span>
+              <div>
+                <strong>Recurso exclusivo do plano Pro.</strong>
+                <p>Baixe a P4C e ative o Pro para liberar Fluxos ilimitados no seu computador.</p>
+              </div>
+            </div>
+            <div class="flows-pro-actions">
+              <a
+                href="https://github.com/DevZank/p4c-releases/releases/download/v0.6.4/P4C-Setup-0.6.4.exe"
+                download
+                data-direct-download
+                class="btn btn-primary flows-cta-primary"
+              >
+                Baixar e assinar o Pro ↓
+              </a>
+              <a href="/precos" class="btn btn-secondary flows-cta-secondary">
+                Ver planos Pro →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           FEITA PARA O SEU TIPO DE CONTEÚDO — Perfis Interativos + Download
+           ================================================================= -->
+      <section class="section p4c-band p4c-band--matte" id="para-quem">
+        <div class="container">
+          <div class="product-heading">
+            <h2>Qual é o seu tipo de conteúdo?</h2>
+            <p>Veja como uma gravação ou ideia pode virar material para publicar ou entregar.</p>
+          </div>
+          <div class="product-split audience-workbench">
+            <div class="product-switch audience-options" role="tablist" aria-label="Tipos de conteúdo">
+              <button type="button" class="audience-tab" id="profile-youtube" role="tab" aria-selected="true" aria-controls="p4c-audience-stage" data-audience="youtube">YouTube e podcasts</button>
+              <button type="button" class="audience-tab" id="profile-dark" role="tab" aria-selected="false" aria-controls="p4c-audience-stage" data-audience="dark">Vídeos narrados</button>
+              <button type="button" class="audience-tab" id="profile-shorts" role="tab" aria-selected="false" aria-controls="p4c-audience-stage" data-audience="shorts">Reels, Shorts e TikTok</button>
+              <button type="button" class="audience-tab" id="profile-agencias" role="tab" aria-selected="false" aria-controls="p4c-audience-stage" data-audience="agencias">Editores e agências</button>
+            </div>
+            <div class="audience-delivery" id="p4c-audience-stage" role="tabpanel" aria-labelledby="profile-youtube" aria-live="polite">
+              <h3 id="audience-headline">Do episódio completo aos cortes da semana</h3>
+              <dl>
+                <div><dt>Você começa com</dt><dd id="audience-desc">Uma gravação longa de entrevista ou podcast.</dd></div>
+                <div><dt>O que sai</dt><dd id="audience-gain">Episódio editado e cortes verticais legendados.</dd></div>
+              </dl>
+              <a href="/download" data-direct-download class="btn btn-primary audience-dl-btn">Experimentar no Windows</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           MOTOR HÍBRIDO & COMPATIBILIDADE — Animação em Canvas (Hardware + IA + APIs)
+           ================================================================= -->
+      <section class="section engine-section p4c-band p4c-band--open" id="motor-local">
+        <div class="container">
+          <div class="engine-head">
+            <h2 class="engine-title">
+              Edite no seu PC. Acelere com uma placa compatível.
+            </h2>
+            <p class="engine-lead">
+              Várias ferramentas rodam direto no processador. Quando a tarefa e a placa são compatíveis, a P4C usa a placa para acelerar. Selecione uma opção no diagrama para ver a diferença.
             </p>
-            <div class="hero-cta-row" style="margin:0">
-              <a href="/download" class="btn btn-primary btn-lg">Baixar P4C para Windows ↓</a>
-              <a href="/requisitos" class="btn btn-secondary btn-lg">Ver se meu PC roda</a>
+          </div>
+
+          <div class="engine-stage" id="p4c-engine-stage">
+            <canvas
+              id="p4c-engine-canvas"
+              class="engine-canvas"
+              aria-label="Animação interativa conectando placas NVIDIA, AMD e Intel Arc ao motor da P4C"
+            ></canvas>
+
+            <!-- Coluna Esquerda: Placas compatíveis (Logos NVIDIA, AMD, Intel Arc) -->
+            <div class="engine-col engine-col--left" aria-label="Placas de vídeo compatíveis">
+              <span class="engine-col-label">Placas de vídeo</span>
+
+              <button type="button" class="engine-node engine-node--nvidia" data-engine-node="nvidia">
+                <span class="engine-brand-mark" aria-hidden="true">
+                  <svg viewBox="0 0 36 24" width="32" height="22" fill="none">
+                    <path d="M14.2 5.4C19.6 5 25.1 7.7 28.4 12.1C24.7 16.3 19.3 18.6 14.2 17.8V14.8C17.9 15.4 21.8 14 24.4 11.7C21.8 9.2 17.8 8 14.2 8.5V5.4Z" fill="#76b900" />
+                    <path d="M14.2 2.4C21.3 1.9 28.5 5.4 33 11.9C28.3 18.2 21.3 21.4 14.2 20.5V18.8C20.2 19.5 26 16.9 29.8 12C26.1 7 20.2 4.3 14.2 4.6V2.4Z" fill="#76b900" fill-opacity="0.72" />
+                    <path d="M3 12C5.8 7.9 9.8 5.7 14.2 5.4V8.5C11.1 8.9 8.5 10.3 6.8 12.1C8.6 13.9 11.1 14.8 14.2 14.8V17.8C9.7 17.7 5.7 15.6 3 12Z" fill="#76b900" />
+                    <circle cx="14.2" cy="11.8" r="2.1" fill="#ffffff" />
+                  </svg>
+                </span>
+                <span class="engine-node-text">
+                  <strong>NVIDIA</strong>
+                  <span>Aceleração em tarefas compatíveis</span>
+                </span>
+              </button>
+
+              <button type="button" class="engine-node engine-node--amd" data-engine-node="amd">
+                <span class="engine-brand-mark" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+                    <path d="M4 4H24V24L18.4 18.4V9.6H9.6L4 4Z" fill="#ef4444" />
+                    <path d="M4 13.4L10.4 7V15.6H19L12.6 22H4V13.4Z" fill="#ffffff" fill-opacity="0.92" />
+                  </svg>
+                </span>
+                <span class="engine-node-text">
+                  <strong>AMD</strong>
+                  <span>Suporte conforme a ferramenta</span>
+                </span>
+              </button>
+
+              <button type="button" class="engine-node engine-node--intel" data-engine-node="intel">
+                <span class="engine-brand-mark" aria-hidden="true">
+                  <svg viewBox="0 0 32 24" width="28" height="22" fill="none">
+                    <path d="M4.5 18.5C9.5 6.8 21.5 3.6 28.5 8.2" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" />
+                    <path d="M7.5 19.6C13.8 12.2 21.8 10.8 27.6 13.6" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" />
+                    <circle cx="27.8" cy="8.1" r="2.2" fill="#7dd3fc" />
+                    <circle cx="6.2" cy="18.6" r="1.8" fill="#38bdf8" />
+                  </svg>
+                </span>
+                <span class="engine-node-text">
+                  <strong>Intel Arc</strong>
+                  <span>Aceleração em desenvolvimento</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Centro: Núcleo P4C sobre o ponto de convergência do Canvas -->
+            <div class="engine-core-col">
+              <button type="button" class="engine-core-btn is-active" id="p4c-engine-core" data-engine-node="all" aria-label="Motor da P4C — mostrar todo o fluxo">
+                <span class="engine-core-ring" aria-hidden="true"></span>
+                <img src="./assets/Logo.png" alt="P4C" class="engine-core-logo" />
+              </button>
+              <span class="engine-core-tag">Motor da P4C</span>
+            </div>
+
+            <!-- Coluna Direita: Como funciona & Contas de IA opcionais -->
+            <div class="engine-col engine-col--right" aria-label="Como a P4C funciona">
+              <span class="engine-col-label">Como você pode rodar</span>
+
+              <button type="button" class="engine-node engine-node--machine" data-engine-node="maquina">
+                <span class="engine-brand-mark engine-icon-chip" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="6" width="12" height="12" rx="2.5" />
+                    <rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="currentColor" stroke="none" />
+                    <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+                  </svg>
+                </span>
+                <span class="engine-node-text">
+                  <strong>Direto no seu PC</strong>
+                  <span>Tarefas locais no processador</span>
+                </span>
+              </button>
+
+              <button type="button" class="engine-node engine-node--ai" data-engine-node="ia-local">
+                <span class="engine-brand-mark engine-icon-ai" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ff7a3d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 12h3l2-6 4 12 2-6h5" />
+                  </svg>
+                </span>
+                <span class="engine-node-text">
+                  <strong>IA no seu computador</strong>
+                  <span>Depende da tarefa e do seu PC</span>
+                </span>
+              </button>
+
+              <button type="button" class="engine-node engine-node--apis" data-engine-node="apis">
+                <span class="engine-brand-mark engine-icon-cloud" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.5 19H7a4.5 4.5 0 0 1-.4-8.98A5.5 5.5 0 0 1 17.2 8.2 4 4 0 0 1 17.5 19Z" />
+                  </svg>
+                </span>
+                <span class="engine-node-text">
+                  <strong>Sua conta de IA</strong>
+                  <span>Serviço externo opcional</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="engine-reading" aria-live="polite" aria-atomic="true">
+            <strong id="p4c-engine-status">Processamento local</strong>
+            <p id="p4c-engine-detail">O processador atende várias tarefas. Uma placa compatível pode acelerar outras, e conectar um serviço de IA é opcional.</p>
+          </div>
+
+          <!-- Faixa limpa de APIs suportadas (sem caixotes, apenas marcas vetoriais sutis) -->
+          <div class="engine-api-strip" aria-label="Contas de IA opcionais conectáveis na P4C">
+            <span class="engine-api-caption">Serviços que você pode conectar</span>
+            <div class="engine-api-logos">
+              <span class="engine-api-item">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3.4" />
+                  <path d="M12 2.8a4.2 4.2 0 0 1 3.7 6.2M20 7.4a4.2 4.2 0 0 1-3.5 6.3M20 16.6a4.2 4.2 0 0 1-7.2 0M12 21.2a4.2 4.2 0 0 1-3.7-6.2M4 16.6a4.2 4.2 0 0 1 3.5-6.3M4 7.4a4.2 4.2 0 0 1 7.2 0" />
+                </svg>
+                <span>OpenAI</span>
+              </span>
+              <span class="engine-api-item">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+                  <path d="M12 2C13.5 8 16 10.5 22 12C16 13.5 13.5 16 12 22C10.5 16 8 13.5 2 12C8 10.5 10.5 8 12 2Z" fill="#60a5fa" />
+                </svg>
+                <span>Gemini</span>
+              </span>
+              <span class="engine-api-item">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" />
+                </svg>
+                <span>Claude</span>
+              </span>
+              <span class="engine-api-item">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 12h6l4-5h6M10 12l4 5h6" />
+                  <circle cx="4" cy="12" r="1.5" fill="currentColor" />
+                </svg>
+                <span>OpenRouter</span>
+              </span>
+              <span class="engine-api-item">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                  <rect x="7" y="4" width="3.2" height="16" rx="1" />
+                  <rect x="13.8" y="4" width="3.2" height="16" rx="1" />
+                </svg>
+                <span>ElevenLabs</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Chamada clara para quem usa notebook ou PC sem placa de vídeo dedicada -->
+          <div class="engine-no-gpu-bar">
+            <div class="engine-no-gpu-copy">
+              <span class="engine-no-gpu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="12" rx="2" />
+                  <path d="M2 20h20" />
+                  <path d="m9.5 10 1.8 1.8 3.4-3.6" />
+                </svg>
+              </span>
+              <div>
+                <strong>Também roda sem placa de vídeo dedicada.</strong>
+                <p>Use o simulador para ver quais ferramentas funcionam no processador do seu computador.</p>
+              </div>
+            </div>
+            <a href="/requisitos" class="engine-no-gpu-cta">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 14 4-4" />
+                <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+              </svg>
+              <span>Simular no meu PC</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           PRIVACIDADE & SEGURANÇA REAL — Cofre Local em Papel Pedra Calmo
+           ================================================================= -->
+      <section class="section p4c-band p4c-band--paper-vault" id="privacidade-local">
+        <div class="container product-split privacy-ledger">
+          <div class="product-heading">
+            <h2>Seus arquivos ficam no seu PC.</h2>
+            <p>A P4C processa seus vídeos e áudios no computador. A conexão usada para sua conta serve ao login, aos pagamentos, à licença e às atualizações.</p>
+            <a class="privacy-policy-link" href="/privacidade">Ler a política de privacidade</a>
+          </div>
+
+          <div class="privacy-questions">
+            <details open data-privacy-topic="local">
+              <summary>Onde ficam meus vídeos e projetos?</summary>
+              <p>Na Biblioteca da P4C, no seu computador. O servidor de contas não recebe os arquivos processados pelas ferramentas locais.</p>
+            </details>
+            <details data-privacy-topic="chaves">
+              <summary>Onde ficam as chaves de serviços opcionais?</summary>
+              <p>Os dados de acesso ficam no seu computador, protegidos pelo próprio Windows.</p>
+            </details>
+            <details data-privacy-topic="nuvem">
+              <summary>Quando a P4C usa internet?</summary>
+              <p>Para recursos como login, pagamento, licença e atualizações. A instalação inicial de componentes também pode exigir conexão.</p>
+            </details>
+            <details data-privacy-topic="api">
+              <summary>E se eu conectar um serviço externo?</summary>
+              <p>Ao escolher um serviço externo, a P4C envia o pedido e os dados necessários diretamente a esse serviço. A política dele se aplica ao que você enviar.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VOZ E ÁUDIO — Ferramentas da P4C e amostras opcionais
+           ================================================================= -->
+      <section class="section p4c-band p4c-band--matte" id="voz-audio">
+        <div class="container product-split audio-workbench">
+          <div class="product-heading">
+            <h2>Voz limpa, direto no seu PC.</h2>
+            <p>Reduza o ruído de fundo para destacar a fala ou separe os participantes em faixas individuais.</p>
+            <div class="product-switch audio-options" role="tablist" aria-label="Etapas de áudio">
+              <button type="button" class="audio-mode-btn" id="audio-original-tab" role="tab" aria-selected="true" aria-controls="audio-showcase" data-audio-mode="original">Original</button>
+              <button type="button" class="audio-mode-btn" id="audio-treated-tab" role="tab" aria-selected="false" aria-controls="audio-showcase" data-audio-mode="tratado">Tratar áudio</button>
+              <button type="button" class="audio-mode-btn" id="audio-isolated-tab" role="tab" aria-selected="false" aria-controls="audio-showcase" data-audio-mode="isolado">Isolar vozes</button>
+            </div>
+            <p id="audio-caption" class="audio-example-note" aria-live="polite">Comece pela faixa original do vídeo e escolha o trecho que quer tratar.</p>
+            <audio id="audio-preview" controls preload="none" aria-label="Amostra da faixa selecionada" hidden></audio>
+          </div>
+          <figure class="audio-preview" id="audio-showcase" role="tabpanel" aria-labelledby="audio-original-tab" data-active-mode="original">
+            <img id="audio-tool-image" src="./assets/product/tratamento-audio.png" width="1100" height="938" loading="lazy" decoding="async"
+              alt="Tela da ferramenta Tratamento de áudio da P4C." />
+            <figcaption id="audio-deck-label">Tratamento de áudio na P4C</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           PLANOS — Folhas Editoriais em Papel Quente (Sem Créditos por Minuto)
+           ================================================================= -->
+      <section class="section p4c-band p4c-band--paper" id="planos">
+        <div class="container">
+          <div class="pricing-ed-head">
+            <h2 class="pricing-ed-title">As mesmas ferramentas nos dois planos.</h2>
+            <p class="pricing-ed-lead">Experimente a P4C por <strong>14 dias sem cadastrar cartão</strong>. Se quiser acesso completo depois do teste, escolha como pagar.</p>
+          </div>
+          <div class="pricing-ed-grid">
+            <article class="plan-sheet plan-sheet--ink" data-plan="anual">
+              <h3 class="plan-sheet-name">Anual à vista</h3>
+              <p class="plan-sheet-price"><strong>R$ 93,21</strong><span>por ano</span></p>
+              <p class="plan-sheet-saving">R$ 36,39 a menos que 12 mensalidades.</p>
+              <dl class="plan-terms">
+                <div><dt>Pagamento</dt><dd>Uma vez, no cartão ou Pix.</dd></div>
+                <div><dt>Renovação</dt><dd>Você renova quando quiser.</dd></div>
+              </dl>
+            </article>
+            <article class="plan-sheet plan-sheet--paper" data-plan="mensal">
+              <h3 class="plan-sheet-name">Mensal</h3>
+              <p class="plan-sheet-price"><strong>R$ 10,80</strong><span>por mês</span></p>
+              <p class="plan-sheet-saving">Sem fidelidade.</p>
+              <dl class="plan-terms">
+                <div><dt>Pagamento</dt><dd>Todo mês, no cartão.</dd></div>
+                <div><dt>Renovação</dt><dd>Automática. Cancele quando quiser.</dd></div>
+              </dl>
+            </article>
+          </div>
+          <div class="pricing-common">
+            <div>
+              <h3>Incluído nos dois planos</h3>
+              <p>Acesso completo às ferramentas da P4C, incluindo Fluxos, além de atualizações e uso em até dois computadores Windows por conta.</p>
+            </div>
+            <div class="pricing-after-trial" id="depois-do-teste">
+              <h3>Depois dos 14 dias</h3>
+              <p>Algumas ferramentas da P4C continuarão disponíveis gratuitamente, mesmo sem contratar um plano. Seus projetos e arquivos ficam no seu computador.</p>
+            </div>
+          </div>
+          <div class="pricing-actions">
+            <a href="/download" data-direct-download class="btn btn-primary btn-lg">Baixar e testar por 14 dias</a>
+            <a class="pricing-link" href="/precos">Ver detalhes dos planos</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           DÚVIDAS FREQUENTES — Layout Editorial Suíço (4/8 Colunas)
+           ================================================================= -->
+      <section class="section faq-ed-section p4c-band p4c-band--matte" id="faq">
+        <div class="container">
+          <div class="faq-ed-grid">
+            <div class="faq-ed-aside">
+              <h2 class="faq-ed-title">
+                Perguntas diretas, <em class="editorial-italic">respostas honestas.</em>
+              </h2>
+              <p class="faq-ed-lead">
+                Sem letra miúda. Tudo o que você precisa saber antes de baixar e testar no seu Windows.
+              </p>
+              <a href="/ajuda" class="faq-ed-link">
+                Ver central de ajuda completa <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div id="faq-mount" class="faq-list faq-list--editorial"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CTA FINAL — Fechamento Editorial Limpo em Papel Quente
+           ================================================================= -->
+      <section class="section cta-ed-section p4c-band p4c-band--paper" id="cta-final">
+        <div class="container">
+          <div class="cta-ed-inner">
+            <h2 class="cta-ed-title">
+              Baixe hoje. Produza o próximo vídeo <em class="editorial-italic">em minutos.</em>
+            </h2>
+
+            <div class="cta-ed-bar">
+              <div class="cta-ed-actions">
+                <a
+                  href="https://github.com/DevZank/p4c-releases/releases/download/v0.6.4/P4C-Setup-0.6.4.exe"
+                  download
+                  data-direct-download
+                  class="cta-ed-btn-primary"
+                >
+                  <svg class="hero-win-icon" width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <rect x="1" y="1" width="6.2" height="6.2" rx="0.8" />
+                    <rect x="8.8" y="1" width="6.2" height="6.2" rx="0.8" />
+                    <rect x="1" y="8.8" width="6.2" height="6.2" rx="0.8" />
+                    <rect x="8.8" y="8.8" width="6.2" height="6.2" rx="0.8" />
+                  </svg>
+                  <span>Baixar a P4C para Windows</span>
+                </a>
+                <a href="/requisitos" class="cta-ed-link">Ver desempenho no meu PC →</a>
+              </div>
+
+              <div class="cta-ed-specs mono">
+                <span><span data-release-version>Versão 0.6.4</span> · <span data-release-size-only>307 MB</span></span>
+                <span>Windows 10 e 11 (64-bit) · 14 dias grátis ao criar conta</span>
+              </div>
             </div>
           </div>
         </div>
@@ -552,21 +958,23 @@
     </main>
 
     <!-- Modal de vídeo de introdução -->
-    <div id="intro-video-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Demonstração do P4C">
+    <dialog id="intro-video-modal" class="site-dialog video-dialog" aria-label="Demonstração da P4C">
       <div class="modal-box">
         <div class="modal-head">
-          <span>Demonstração do P4C para Windows</span>
-          <button id="close-intro-video" type="button" class="btn btn-icon" aria-label="Fechar">✕</button>
+          <span>Demonstração da P4C para Windows</span>
+          <button id="close-intro-video" type="button" class="btn btn-icon" aria-label="Fechar" data-dialog-close>✕</button>
         </div>
         <div id="intro-video-body"></div>
       </div>
-    </div>
+    </dialog>
 
     <div id="site-footer-mount"></div>
 
     <script src="./config.js"></script>
     <script src="./data.js"></script>
     <script src="./app.js"></script>
+    <script src="./vendor/gsap.min.js"></script>
+    <script src="./vendor/ScrollTrigger.min.js"></script>
     <script src="./interactive.js"></script>
   </body>
 </html>

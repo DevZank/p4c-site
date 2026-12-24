@@ -2,13 +2,10 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Baixar P4C para Windows — Instalador oficial</title>
-    <meta name="description" content="Baixe o instalador oficial do P4C para Windows 10 e 11 (64 bits). 14 dias grátis, atualizações assinadas e recuperação automática." />
+    <meta name="description" content="Baixe o instalador oficial da P4C para Windows 10 e 11 (64 bits). 14 dias grátis, atualizações assinadas e recuperação automática." />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body data-page="download">
@@ -17,19 +14,18 @@
     <main>
       <section class="page-hero">
         <div class="container">
-          <span class="eyebrow">DOWNLOAD OFICIAL · WINDOWS</span>
           <h1 class="display-h1" style="font-size:clamp(2.1rem,4.4vw,3.4rem)">
-            Baixe o P4C para Windows.
-            <span class="tone-muted">Comece com 14 dias grátis.</span>
+            Baixe a P4C para Windows
           </h1>
           <p class="lead" style="max-width:650px">
-            Instalador nativo para Windows 10 e 11 (64 bits). Sem precisar instalar Python, sem terminal e com todas as 13 ferramentas prontas para testar.
+            Instalador oficial para Windows 10 e 11 (64 bits), com instalação guiada e 14 dias grátis para testar.
           </p>
         </div>
       </section>
 
       <section class="section" style="padding-top:12px" id="status-instalador">
         <div class="container">
+          <p class="download-platform-banner" id="download-platform-banner" hidden></p>
           <div class="download-card">
             <div>
               <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
@@ -38,7 +34,7 @@
               </div>
               <h2 style="margin:0 0 10px;font-size:1.5rem;letter-spacing:-0.025em">P4C Setup para Windows (.exe)</h2>
               <p style="margin:0 0 22px;color:var(--fg-muted);font-size:0.93rem">
-                Instala o aplicativo e o motor local no seu usuário do Windows. Os motores pesados de IA (Whisper, Áudio, Clonagem, Imagens) só são baixados depois, se você quiser ativá-los.
+                Instala o aplicativo e o motor local no seu usuário do Windows. Os componentes de transcrição, áudio, clonagem de voz e imagens são baixados quando você escolhe ativá-los.
               </p>
 
               <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
@@ -47,7 +43,7 @@
               </div>
 
               <div id="installer-pending-box" hidden style="margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--brand-soft);border:1px solid var(--border-brand);font-size:0.85rem;color:var(--brand-strong)">
-                <strong>Instalador público aguardando publicação:</strong> assim que o repositório do GitHub Releases for preenchido em <span class="mono">site/config.js</span>, este botão inicia o download do <span class="mono">.exe</span> automaticamente.
+                <strong>Instalador público aguardando publicação:</strong> volte a esta página quando a próxima versão estiver disponível.
               </div>
 
               <div class="sha-box">
@@ -94,13 +90,13 @@
           <div class="pillars-grid">
             <div class="pillar-card">
               <span class="pillar-kicker mono">ASSINATURA DIGITAL</span>
-              <h3>Ed25519 + SHA-256 por arquivo</h3>
-              <p>O aplicativo só aceita atualizações assinadas pela chave oficial do P4C e descarta automaticamente qualquer arquivo corrompido durante o download.</p>
+              <h3>Assinatura digital e verificação SHA-256</h3>
+              <p>O aplicativo só aceita atualizações assinadas pela chave oficial da P4C e descarta automaticamente qualquer arquivo corrompido durante o download.</p>
             </div>
             <div class="pillar-card">
               <span class="pillar-kicker mono">ATUALIZAÇÃO POR PARTES</span>
               <h3>Baixa só o que mudou</h3>
-              <p>Quando apenas as telas ou o motor recebem correções, o P4C reaproveita o resto e aplica a atualização em segundos, preservando seus projetos.</p>
+              <p>Quando apenas as telas ou o motor recebem correções, a P4C reaproveita o resto e aplica a atualização em segundos, preservando seus projetos.</p>
             </div>
             <div class="pillar-card">
               <span class="pillar-kicker mono">ROLLBACK AUTOMÁTICO</span>

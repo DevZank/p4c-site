@@ -2,118 +2,267 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Meu PC roda o P4C? — Requisitos e Simulador</title>
-    <meta name="description" content="Simule o desempenho das 13 ferramentas do P4C no seu computador Windows — com ou sem placa de vídeo NVIDIA." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Desempenho — Simulador da P4C</title>
+    <meta name="description" content="Monte o perfil do seu PC e veja como as ferramentas da P4C podem rodar com seu processador, memória, armazenamento e placa de vídeo." />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./desempenho.css" />
   </head>
   <body data-page="requisitos">
     <div id="site-header-mount"></div>
 
-    <main>
-      <section class="page-hero">
-        <div class="container">
-          <span class="eyebrow">SIMULADOR DE COMPATIBILIDADE</span>
-          <h1 class="display-h1" style="font-size:clamp(2.1rem,4.4vw,3.4rem)">
-            Meu PC roda o P4C?
-            <span class="tone-muted">Descubra em 10 segundos.</span>
-          </h1>
-          <p class="lead" style="max-width:680px">
-            Selecione abaixo o perfil do seu computador Windows. O simulador mostra exatamente o que acelera em placas NVIDIA ou AMD Radeon, o que roda no processador e quando vale usar sua chave de API.
-          </p>
-        </div>
-      </section>
+    <svg width="0" height="0" class="sim-symbols" aria-hidden="true" focusable="false">
+      <symbol id="sim-icon-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/></symbol>
+      <symbol id="sim-icon-disk" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 14h18m-13 2.5h.01m3 0h.01"/></symbol>
+      <symbol id="sim-icon-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+      <symbol id="sim-icon-attention" viewBox="0 0 24 24"><path d="M10.3 4.9a2 2 0 0 1 3.4 0l7 12.2a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3zM12 9v4m0 3h.01"/></symbol>
+      <symbol id="sim-icon-blocked" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></symbol>
+      <symbol id="sim-icon-pause-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 12 12M8 16 12 12m2-2 6-6"/></symbol>
+      <symbol id="sim-icon-clips" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14m10-14v14M3 12h4m10 0h4m-9-3 3 3-3 3z"/></symbol>
+      <symbol id="sim-icon-captions" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 11h3m3 0h4M7 15h5m3 0h2"/></symbol>
+      <symbol id="sim-icon-audio" viewBox="0 0 24 24"><path d="M3 12h3l2-5 4 10 3-8 2 3h4"/></symbol>
+      <symbol id="sim-icon-gpu" viewBox="0 0 24 24"><path d="M3 5v14m0-12h17a1 1 0 0 1 1 1v8H3m11 0v3H8v-3m9-6h1m-1 3h1"/><circle cx="10" cy="11.5" r="2.5"/></symbol>
+      <symbol id="sim-icon-system" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 13h18m-9 4v4m-4 0h8"/></symbol>
+      <symbol id="sim-icon-windows" viewBox="0 0 24 24"><path fill="#1683ed" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></symbol>
+      <symbol id="sim-icon-windows-legacy" viewBox="0 0 24 24">
+        <path fill="#e96346" d="M4.5 4c3-1.2 5.2-1 7.1.1l-1.8 6.7c-2-1-4.2-1.3-7.1 0z"/>
+        <path fill="#81b850" d="M13.6 4.9c2.5 1.3 4.8 1.4 7.6.2l-1.8 6.7c-2.8 1.2-5.1 1.1-7.6-.2z"/>
+        <path fill="#498fd5" d="M2.3 12.8c3-1.2 5.2-1 7.1.1l-1.8 6.7c-2-1-4.2-1.3-7.1 0z"/>
+        <path fill="#f2bc49" d="M11.4 13.7c2.5 1.3 4.8 1.4 7.6.2l-1.8 6.7c-2.8 1.2-5.1 1.1-7.6-.2z"/>
+      </symbol>
+      <symbol id="sim-icon-mac" viewBox="0 0 24 24"><path fill="currentColor" d="M18.7 12.2c0-2.1 1.7-3.2 1.8-3.3-1-1.5-2.5-1.7-3-1.7-1.3-.2-2.6.8-3.3.8-.7 0-1.8-.8-2.9-.7-1.5 0-2.8.9-3.6 2.2-1.5 2.7-.4 6.6 1.1 8.8.7 1 1.5 2 2.6 2 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1.1 2.6-2.1.8-1.1 1.1-2.3 1.1-2.4-.1 0-2-.8-2-3.6zM16.7 5.7c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.7 1.3-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.7-1.2z"/></symbol>
+      <symbol id="sim-icon-linux" viewBox="0 0 24 24"><path d="M7.8 13.7C8.7 12 8.7 10 8.7 8a3.3 3.3 0 1 1 6.6 0c0 2 0 4 .9 5.7L18 17h-2l.4 3h-3.9L12 18l-.5 2H7.6l.4-3H6z" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/><path d="M10.4 8.5h.1m3 0h.1M10.8 11l1.2 1 1.2-1" fill="none" stroke="#ee9c18" stroke-width="1.65" stroke-linecap="round"/></symbol>
+    </svg>
 
-      <section class="section" style="padding-top:12px">
-        <div class="container">
-          <div class="sim-shell">
-            <div class="sim-controls">
-              <div class="sim-group">
-                <label>Placa de vídeo</label>
-                <div class="sim-options">
-                  <button type="button" class="sim-btn is-active" data-sim-group="gpu" data-sim-value="none">Sem placa dedicada</button>
-                  <button type="button" class="sim-btn" data-sim-group="gpu" data-sim-value="amd8">AMD Radeon (8 GB+)</button>
-                  <button type="button" class="sim-btn" data-sim-group="gpu" data-sim-value="nvidia4">NVIDIA 4–6 GB</button>
-                  <button type="button" class="sim-btn" data-sim-group="gpu" data-sim-value="nvidia8">NVIDIA 8 GB+</button>
-                </div>
+    <main class="performance-page">
+      <section class="container performance-top" aria-labelledby="performance-title">
+        <header class="performance-heading">
+          <h1 id="performance-title">Como a P4C roda no seu PC?</h1>
+          <p>Escolha o hardware que você tem e veja o que roda no seu computador, ferramenta por ferramenta.</p>
+        </header>
+
+        <div class="performance-layout">
+          <form id="sim-config" class="sim-shell" aria-label="Configuração do computador">
+            <fieldset class="sim-field sim-platform">
+              <legend><svg class="sim-icon" aria-hidden="true"><use href="#sim-icon-system" /></svg>Sistema</legend>
+              <div class="sim-choices sim-platform-choices">
+                <label><input type="radio" name="os" value="windows" checked aria-label="Windows 10 ou 11 de 64 bits" /><span><svg class="sim-platform-icon" aria-hidden="true"><use href="#sim-icon-windows" /></svg><span class="sim-platform-wide-label">Windows 10/11</span><span class="sim-platform-short-label">10/11</span></span></label>
+                <label><input type="radio" name="os" value="legacy" aria-label="Windows antigo, versões 7, 8 ou XP" /><span><svg class="sim-platform-icon" aria-hidden="true"><use href="#sim-icon-windows-legacy" /></svg><span class="sim-platform-wide-label">Windows antigo</span><span class="sim-platform-short-label">7/8/XP</span></span></label>
+                <label><input type="radio" name="os" value="mac" /><span><svg class="sim-platform-icon" aria-hidden="true"><use href="#sim-icon-mac" /></svg>Mac</span></label>
+                <label><input type="radio" name="os" value="linux" /><span><svg class="sim-platform-icon" aria-hidden="true"><use href="#sim-icon-linux" /></svg>Linux</span></label>
               </div>
-
-              <div class="sim-group">
-                <label>Memória RAM</label>
-                <div class="sim-options">
-                  <button type="button" class="sim-btn is-active" data-sim-group="ram" data-sim-value="8">8 GB</button>
-                  <button type="button" class="sim-btn" data-sim-group="ram" data-sim-value="16">16 GB ou mais</button>
-                </div>
+              <div class="sim-platform-notice" role="status" id="sim-platform-notice" hidden>
+                <svg class="sim-icon" aria-hidden="true"><use href="#sim-icon-attention" /></svg>
+                <p id="sim-platform-message"></p>
               </div>
+            </fieldset>
 
-              <div class="sim-group">
-                <label>Armazenamento</label>
-                <div class="sim-options">
-                  <button type="button" class="sim-btn is-active" data-sim-group="disk" data-sim-value="ssd">SSD</button>
-                  <button type="button" class="sim-btn" data-sim-group="disk" data-sim-value="hd">HD comum</button>
+            <div class="sim-hardware" id="sim-hardware">
+              <fieldset class="sim-field">
+                <legend><svg class="sim-icon" aria-hidden="true"><use href="#sim-icon-gpu" /></svg>Placa de vídeo</legend>
+                <div class="sim-choices">
+                  <label>
+                    <input type="radio" name="gpu" value="none" checked />
+                    <span><svg class="sim-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m6.4 6.4 11.2 11.2"/></svg>Sem dedicada</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="gpu" value="nvidia" />
+                    <span class="sim-nvidia-brand"><img src="./assets/nvidia-press-logo.png" width="38" height="32" alt="NVIDIA" /></span>
+                  </label>
+                  <label>
+                    <input type="radio" name="gpu" value="amd" />
+                    <span><svg class="sim-gpu-logo" viewBox="0 0 28 28" aria-hidden="true"><path fill="#ec624e" d="M4 4h20v20l-5.6-5.6V9.6H9.6zM4 13.4 10.4 7v8.6H19L12.6 22H4z"/></svg>AMD Radeon</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="gpu" value="intel" />
+                    <span><svg class="sim-gpu-logo" viewBox="0 0 32 24" aria-hidden="true"><path d="M4.5 18.5C9.5 6.8 21.5 3.6 28.5 8.2" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M7.5 19.6C13.8 12.2 21.8 10.8 27.6 13.6" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round" fill="none"/></svg>Intel Arc</span>
+                  </label>
+                  <div id="sim-nvidia-fields" class="sim-series-choices" role="group" aria-label="Série NVIDIA, opcional" hidden>
+                    <button type="button" data-nvidia-series="rtx" aria-pressed="false">RTX</button>
+                    <button type="button" data-nvidia-series="gtx" aria-pressed="false" aria-label="GTX ou GT">GTX</button>
+                  </div>
                 </div>
+
+                <div id="sim-vram-fields" hidden>
+                  <div class="sim-range" data-range="vram">
+                    <label for="sim-vram">Memória da placa <span>(VRAM)</span></label>
+                    <output for="sim-vram"></output>
+                    <input type="range" id="sim-vram" name="vram" min="0" max="0" step="1" value="0" />
+                    <span class="sim-range-limits" aria-hidden="true"></span>
+                  </div>
+                </div>
+
+                <label class="sim-select" id="sim-igpu-fields">
+                  Vídeo integrado
+                  <select name="integrated" aria-describedby="sim-igpu-help">
+                    <option value="unknown">Não sei</option>
+                    <option value="intel">Intel UHD, Iris Xe ou Arc integrada</option>
+                    <option value="amd">AMD Radeon integrada</option>
+                    <option value="none">Sem vídeo integrado</option>
+                    <option value="other">Outro vídeo integrado</option>
+                  </select>
+                  <small id="sim-igpu-help">É o vídeo que vem no processador e compartilha a RAM. Se tiver dúvida, deixe em “Não sei”.</small>
+                </label>
+              </fieldset>
+
+              <fieldset class="sim-field">
+                <legend><svg class="sim-icon" aria-hidden="true"><use href="#sim-icon-chip" /></svg>Processador e memória</legend>
+                <div class="sim-machine-fields">
+                  <label class="sim-select">
+                    Processador
+                    <select name="processor">
+                      <option value="unknown">Não sei o modelo</option>
+                      <optgroup label="Intel">
+                        <option value="i3">Core i3 / Core 3</option>
+                        <option value="i5">Core i5 / Core 5</option>
+                        <option value="i7">Core i7 / Core 7</option>
+                        <option value="i9">Core i9</option>
+                        <option value="ultra">Core Ultra</option>
+                        <option value="i5-12400">Core i5-12400</option>
+                        <option value="i5-12400f">Core i5-12400F</option>
+                        <option value="intel-basic">Celeron, Pentium ou Intel Processor</option>
+                      </optgroup>
+                      <optgroup label="AMD">
+                        <option value="ryzen3">Ryzen 3</option>
+                        <option value="ryzen5">Ryzen 5</option>
+                        <option value="ryzen7">Ryzen 7</option>
+                        <option value="ryzen9">Ryzen 9 / Ryzen AI</option>
+                        <option value="5600g">Ryzen 5 5600G</option>
+                        <option value="5600">Ryzen 5 5600</option>
+                        <option value="amd-basic">Athlon ou série A</option>
+                      </optgroup>
+                      <option value="other">Outro processador</option>
+                    </select>
+                  </label>
+
+                  <div class="sim-range" data-range="ram">
+                    <label for="sim-ram">Memória RAM <span>(do PC)</span></label>
+                    <output for="sim-ram">8 GB</output>
+                    <input type="range" id="sim-ram" name="ram" min="0" max="0" step="1" value="0" />
+                    <span class="sim-range-limits" aria-hidden="true"></span>
+                  </div>
+                </div>
+
+                <details class="sim-more">
+                  <summary>Mais detalhes do computador</summary>
+                  <div class="sim-machine-fields">
+                    <div class="sim-range" data-range="cores">
+                      <label for="sim-cores">Núcleos do processador</label>
+                      <output for="sim-cores">Não sei</output>
+                      <input type="range" id="sim-cores" name="cores" min="0" max="0" step="1" value="0" />
+                      <span class="sim-range-limits" aria-hidden="true"></span>
+                    </div>
+                  </div>
+                </details>
+              </fieldset>
+
+              <fieldset class="sim-field">
+                <legend><svg class="sim-icon" aria-hidden="true"><use href="#sim-icon-disk" /></svg>Armazenamento</legend>
+                <div class="sim-storage-fields">
+                  <label class="sim-select">
+                    Tipo
+                    <select name="disk">
+                      <option value="ssd">SSD</option>
+                      <option value="hd">HD</option>
+                      <option value="unknown">Não sei</option>
+                    </select>
+                  </label>
+                  <div class="sim-range" data-range="space">
+                    <label for="sim-space">Espaço livre</label>
+                    <output for="sim-space">Não sei</output>
+                    <input type="range" id="sim-space" name="space" min="0" max="0" step="1" value="0" />
+                    <span class="sim-range-limits" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="sim-form-footer">
+                <button type="reset" class="sim-text-button">Restaurar exemplo</button>
+                <details class="sim-help">
+                  <summary>Onde vejo esses dados?</summary>
+                  <p>No Windows, pressione <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> e abra <strong>Desempenho</strong>. Veja o modelo da CPU, a RAM e a memória dedicada da GPU. Para o espaço livre, abra <strong>Este Computador</strong>.</p>
+                </details>
               </div>
             </div>
+          </form>
 
-            <div class="sim-summary">
-              <div style="max-width:680px">
-                <strong id="sim-summary-title" style="display:block;font-size:1.05rem;margin-bottom:4px"></strong>
-                <span id="sim-summary-desc" style="font-size:0.88rem;color:var(--fg-muted)"></span>
-              </div>
-              <span id="sim-summary-disk" class="pill-brand mono"></span>
-            </div>
+          <div class="sim-overview" id="sim-overview">
+            <aside class="sim-profile" aria-labelledby="sim-summary-title">
+              <h2 id="sim-summary-title">Seu perfil estimado</h2>
+              <p id="sim-profile-line"></p>
+              <dl class="sim-counts" aria-live="polite" aria-atomic="true">
+                <div data-outcome="local"><dt><svg class="sim-icon" aria-hidden="true"><use href="#sim-icon-check" /></svg>Opção local</dt><dd id="sim-count-local">–</dd></div>
+                <div data-outcome="review"><dt><svg class="sim-icon" aria-hidden="true"><use href="#sim-icon-attention" /></svg>Com ajuste</dt><dd id="sim-count-review">–</dd></div>
+                <div data-outcome="blocked"><dt><svg class="sim-icon" aria-hidden="true"><use href="#sim-icon-blocked" /></svg>Sem opção</dt><dd id="sim-count-blocked">–</dd></div>
+              </dl>
+              <p id="sim-summary-desc"></p>
+            </aside>
 
-            <div id="sim-results" class="sim-results"></div>
+            <section class="sim-featured" aria-labelledby="sim-featured-title">
+              <h2 id="sim-featured-title">Ferramentas principais</h2>
+              <ul id="sim-featured-list"></ul>
+              <a href="#ferramentas-do-perfil">Ver todas as ferramentas <span aria-hidden="true">→</span></a>
+            </section>
           </div>
         </div>
       </section>
 
-      <section class="section section-bordered">
-        <div class="container">
-          <div class="section-head">
-            <span class="eyebrow">ESPECIFICAÇÕES</span>
-            <h2 class="display-h2">Requisitos mínimos vs. recomendados.</h2>
+      <section class="container performance-results" id="ferramentas-do-perfil" aria-labelledby="sim-results-title">
+        <header class="sim-results-heading">
+          <div>
+            <h2 id="sim-results-title">Resultado por ferramenta</h2>
+          <p id="sim-result-count" role="status"></p>
           </div>
-
-          <div class="bento-grid">
-            <div class="bento-card span-6">
-              <div>
-                <h3>Mínimo (qualquer PC Windows)</h3>
-                <p>Ideal para edição de silêncios, legendas, censura, transcrição, narração local e ferramentas com chave de API.</p>
-              </div>
-              <div class="bento-ui">
-                <div class="bento-row"><span>Sistema operacional</span><strong>Windows 10 ou 11 (64 bits)</strong></div>
-                <div class="bento-row"><span>Placa de vídeo</span><strong>Não obrigatória (roda na CPU)</strong></div>
-                <div class="bento-row"><span>Memória RAM</span><strong>8 GB</strong></div>
-                <div class="bento-row"><span>Espaço livre inicial</span><strong>5 GB + motores escolhidos</strong></div>
-              </div>
-            </div>
-
-            <div class="bento-card span-6">
-              <div>
-                <h3>Recomendado (modo local completo e rápido)</h3>
-                <p>Desbloqueia aceleração CUDA em áudio, legendas, clonagem de voz e geração local de imagens SDXL.</p>
-              </div>
-              <div class="bento-ui">
-                <div class="bento-row"><span>Sistema operacional</span><strong>Windows 11 (64 bits)</strong></div>
-                <div class="bento-row"><span>Placa de vídeo</span><strong>NVIDIA 8 GB+ VRAM (RTX 20/30/40/50)</strong></div>
-                <div class="bento-row"><span>Memória RAM</span><strong>16 GB ou mais</strong></div>
-                <div class="bento-row"><span>Armazenamento</span><strong>SSD com 25 GB+ livres</strong></div>
-              </div>
-            </div>
+          <div class="sim-result-filters">
+            <label class="sim-select">
+              Categoria
+              <select id="sim-category">
+                <option value="all">Todas</option>
+                <option value="editar">Edição de vídeo</option>
+                <option value="criar">Criação com IA</option>
+                <option value="publicar">Publicação</option>
+                <option value="voz">Voz e avatar</option>
+                <option value="arquivos">Arquivos e pastas</option>
+              </select>
+            </label>
+            <label class="sim-select">
+              Resultado
+              <select id="sim-outcome">
+                <option value="all">Todos</option>
+                <option value="local">Com opção local</option>
+                <option value="review">Com ajuste ou alternativa</option>
+                <option value="blocked">Sem opção neste perfil</option>
+              </select>
+            </label>
           </div>
-        </div>
+        </header>
+        <noscript><p>Ative o JavaScript para simular seu perfil. Os requisitos de referência estão abaixo.</p></noscript>
+        <div id="sim-results" class="sim-results"></div>
+      </section>
+
+      <section class="container performance-requirements" aria-labelledby="performance-requirements-title">
+        <h2 id="performance-requirements-title">Mínimo e recomendado</h2>
+        <p>Use o mínimo como referência para começar. Para tarefas específicas, confira o resultado acima.</p>
+        <table class="sim-requirements-table">
+          <thead>
+            <tr><th scope="col">Componente</th><th scope="col">Para começar</th><th scope="col">Para trabalhos maiores</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Sistema</th><td>Windows 10 ou 11, 64 bits</td><td>Windows 11, 64 bits</td></tr>
+            <tr><th scope="row">Processador</th><td>Intel ou AMD de 64 bits</td><td>6 núcleos ou mais como referência</td></tr>
+            <tr><th scope="row">Memória RAM</th><td>8 GB</td><td>16 GB ou mais</td></tr>
+            <tr><th scope="row">Placa de vídeo</th><td>Opcional para tarefas no processador</td><td>NVIDIA RTX com 8 GB ou mais para recursos compatíveis</td></tr>
+            <tr><th scope="row">Espaço livre</th><td>5 GB iniciais, mais os componentes escolhidos</td><td>SSD com 25 GB livres como ponto de partida</td></tr>
+          </tbody>
+        </table>
       </section>
     </main>
-
     <div id="site-footer-mount"></div>
 
     <script src="./config.js"></script>
     <script src="./data.js"></script>
     <script src="./app.js"></script>
+    <script src="./desempenho.js"></script>
   </body>
 </html>

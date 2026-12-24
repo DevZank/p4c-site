@@ -2,13 +2,10 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Planos e Preços — P4C</title>
-    <meta name="description" content="Planos transparentes do P4C: 14 dias grátis, Mensal R$ 35,00 sem fidelidade ou Anual à vista R$ 312,90 com todas as 13 ferramentas incluídas." />
+    <meta name="description" content="Compare os planos da P4C. R$ 10,80 por mês ou R$ 93,21 por ano à vista. Os dois planos incluem o mesmo acesso." />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body data-page="precos">
@@ -17,117 +14,57 @@
     <main>
       <section class="page-hero">
         <div class="container" style="text-align:center;max-width:760px">
-          <span class="eyebrow">PREÇOS TRANSPARENTES</span>
           <h1 class="display-h1" style="font-size:clamp(2.2rem,4.6vw,3.6rem)">
-            Tudo incluído.
-            <span class="tone-muted">Sem pacotes confusos.</span>
+            Planos da P4C
           </h1>
           <p class="lead">
-            Teste gratuitamente por <strong>14 dias</strong> ao criar sua conta (sem cadastrar cartão). Quando decidir continuar, escolha entre pagar por mês ou garantir o valor anual com ~25% de economia.
+            Teste por <strong>14 dias sem cadastrar cartão</strong>. Os dois planos dão acesso às mesmas ferramentas. Escolha entre pagar mês a mês ou pagar o ano de uma vez.
           </p>
         </div>
       </section>
 
-      <section class="section" style="padding-top:12px">
+      <section class="section plan-page-compare" aria-label="Comparar planos">
         <div class="container">
-          <div class="pricing-grid">
-            <div class="plan-card is-featured">
-              <span class="plan-tag">Melhor preço · ~25% off</span>
-              <div>
-                <h2 style="margin:0;font-size:1.2rem">Anual à vista</h2>
-                <div class="plan-price">
-                  <strong>R$ 312,90</strong>
-                  <span>/ano</span>
-                </div>
-                <p style="margin:0;font-size:0.9rem;color:var(--fg-muted)">
-                  Pagamento único (Cartão ou Pix). Equivale a <strong>R$ 26,08/mês</strong> — sem renovação automática surpresa.
-                </p>
-              </div>
-
-              <ul class="plan-list">
-                <li>Todas as 13 ferramentas de edição, criação, publicação e voz</li>
-                <li>Uso ilimitado no modo local (sem cobrança por minuto ou crédito)</li>
-                <li>Até 2 computadores Windows por conta</li>
-                <li>Funciona sem internet por até 3 dias após a última verificação da conta</li>
-                <li>Renovar antes do vencimento soma 365 dias ao tempo restante</li>
-                <li>Todas as atualizações incluídas durante o ano</li>
-              </ul>
-
-              <a href="/download" class="btn btn-primary btn-lg">Baixar e começar 14 dias grátis</a>
+          <div class="pricing-ed-grid">
+            <article class="plan-sheet plan-sheet--ink" data-plan="anual">
+              <h2 class="plan-sheet-name">Anual à vista</h2>
+              <p class="plan-sheet-price"><strong>R$ 93,21</strong><span>por ano</span></p>
+              <p class="plan-sheet-saving">R$ 36,39 a menos que 12 mensalidades.</p>
+              <dl class="plan-terms">
+                <div><dt>Pagamento</dt><dd>Uma vez, no cartão ou Pix.</dd></div>
+                <div><dt>Renovação</dt><dd>Você renova quando quiser.</dd></div>
+              </dl>
+            </article>
+            <article class="plan-sheet plan-sheet--paper" data-plan="mensal">
+              <h2 class="plan-sheet-name">Mensal</h2>
+              <p class="plan-sheet-price"><strong>R$ 10,80</strong><span>por mês</span></p>
+              <p class="plan-sheet-saving">Sem fidelidade.</p>
+              <dl class="plan-terms">
+                <div><dt>Pagamento</dt><dd>Todo mês, no cartão.</dd></div>
+                <div><dt>Renovação</dt><dd>Automática. Cancele quando quiser.</dd></div>
+              </dl>
+            </article>
+          </div>
+          <div class="pricing-common">
+            <div>
+              <h2>Incluído nos dois planos</h2>
+              <p>Acesso completo às ferramentas da P4C, incluindo Fluxos, além de atualizações e uso em até dois computadores Windows por conta.</p>
             </div>
-
-            <div class="plan-card">
-              <div>
-                <h2 style="margin:0;font-size:1.2rem">Mensal</h2>
-                <div class="plan-price">
-                  <strong>R$ 35,00</strong>
-                  <span>/mês</span>
-                </div>
-                <p style="margin:0;font-size:0.9rem;color:var(--fg-muted)">
-                  Assinatura mensal sem fidelidade. Cancele quando quiser direto no painel da conta.
-                </p>
-              </div>
-
-              <ul class="plan-list">
-                <li>Todas as 13 ferramentas de edição, criação, publicação e voz</li>
-                <li>Uso ilimitado no modo local (sem cobrança por minuto ou crédito)</li>
-                <li>Até 2 computadores Windows por conta</li>
-                <li>Funciona sem internet por até 3 dias após a última verificação da conta</li>
-                <li>Cancelamento em poucos cliques (acesso mantido até o fim do ciclo)</li>
-                <li>Todas as atualizações incluídas</li>
-              </ul>
-
-              <a href="/download" class="btn btn-secondary btn-lg">Baixar e testar grátis</a>
+            <div class="pricing-after-trial" id="depois-do-teste">
+              <h2>Depois dos 14 dias</h2>
+              <p>Algumas ferramentas da P4C continuarão disponíveis gratuitamente, mesmo sem contratar um plano. Seus projetos e arquivos ficam no seu computador.</p>
             </div>
           </div>
-
-          <div class="guarantees-strip" id="garantia">
-            <div class="guarantee-box"><strong>14 dias grátis</strong><span>1× por PC, sem cartão</span></div>
-            <div class="guarantee-box"><strong>Reembolso integral</strong><span>Nos primeiros 7 dias</span></div>
-            <div class="guarantee-box"><strong>Chaves próprias</strong><span>Sem margem em APIs</span></div>
-            <div class="guarantee-box"><strong>Suporte humano</strong><span>p4c.suporte@gmail.com</span></div>
+          <div class="pricing-actions">
+            <a href="/download" data-direct-download class="btn btn-primary btn-lg">Baixar e testar por 14 dias</a>
+            <a class="pricing-link" href="#cobranca">Dúvidas sobre cobrança</a>
           </div>
         </div>
       </section>
 
-      <section class="section section-bordered">
-        <div class="container">
-          <div class="section-head">
-            <span class="eyebrow">POR QUE RODA LOCALMENTE?</span>
-            <h2 class="display-h2">
-              Preço justo porque você não paga
-              <span class="tone-muted">pelo servidor de nuvem de outra pessoa.</span>
-            </h2>
-          </div>
-
-          <div class="bento-grid">
-            <div class="bento-card span-6">
-              <h3>Ferramentas separadas na nuvem</h3>
-              <p>Assinar legendador + removedor de silêncio + tratador de áudio + clonagem de voz em serviços separados costuma passar de R$ 200–400/mês com limites de minutos.</p>
-              <div class="bento-ui">
-                <div class="bento-row"><span>Cortes & Legendas na nuvem</span><span class="mono">~R$ 80–150/mês</span></div>
-                <div class="bento-row"><span>Tratamento & Isolamento de áudio</span><span class="mono">~R$ 60–120/mês</span></div>
-                <div class="bento-row"><span>Narração & Clonagem de voz</span><span class="mono">~R$ 60–110/mês</span></div>
-              </div>
-            </div>
-
-            <div class="bento-card span-6">
-              <h3>P4C no seu Windows</h3>
-              <p>Um único valor previsível porque o processamento usa o seu computador. Você só paga API externa se decidir conectar uma chave sua (opcional).</p>
-              <div class="bento-ui">
-                <div class="bento-row"><span>Todas as 13 ferramentas locais</span><span class="pill-ok">Incluído</span></div>
-                <div class="bento-row"><span>Plano Anual à vista</span><span class="pill-brand mono">R$ 26,08/mês</span></div>
-                <div class="bento-row"><span>Plano Mensal sem fidelidade</span><span class="mono">R$ 35,00/mês</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-bordered">
+      <section class="section section-bordered" id="cobranca">
         <div class="container">
           <div class="section-head section-head-center">
-            <span class="eyebrow">POLÍTICA CLARA</span>
             <h2 class="display-h2">Dúvidas sobre cobrança e reembolso.</h2>
           </div>
 
@@ -138,11 +75,11 @@
             </details>
             <details class="faq-item">
               <summary>Como faço para cancelar o plano mensal?</summary>
-              <p>Dentro do próprio P4C, abra Configurações → Assinatura → Gerenciar assinatura. Você cancela em poucos cliques e continua usando o app normalmente até a data final do período já pago.</p>
+              <p>Na P4C, abra Configurações → Assinatura → Gerenciar assinatura. O acesso completo continua até o fim do período que você já pagou.</p>
             </details>
             <details class="faq-item">
-              <summary>O que acontece com meus vídeos quando o teste ou a assinatura termina?</summary>
-              <p>Seus arquivos nunca somem. Eles ficam salvos no seu computador e você continua podendo ver e abrir sua Biblioteca; apenas a criação de novos trabalhos fica pausada até renovar.</p>
+              <summary>O que acontece quando o teste termina?</summary>
+              <p>Você mantém seus arquivos no computador. Algumas ferramentas continuarão disponíveis no acesso gratuito. Para acessar o conjunto completo, escolha o mensal ou o anual.</p>
             </details>
           </div>
         </div>

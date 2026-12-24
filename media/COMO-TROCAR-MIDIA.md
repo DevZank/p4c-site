@@ -7,11 +7,13 @@ Você **não precisa mexer em nenhum código**. Basta salvar os arquivos abaixo 
 | `intro-p4c.mp4` | **Vídeo de introdução** logo na capa (Hero) da Home | 30 a 60 segundos, 1080p (16:9), MP4 leve (5–15 MB) |
 | `intro-poster.png` | Capa estática do vídeo antes de clicar Play | Print 16:9 do app em 1920×1080 |
 | `audio-original.mp3` | Comparador de áudio da Home — aba **Original** | Trecho curto (8–15s) com ruído ou duas pessoas falando |
-| `audio-tratado.mp3` | Comparador de áudio da Home — aba **Tratado pelo P4C** | **Mesmo trecho** passado pelo *Tratamento de áudio* (mesma duração!) |
-| `audio-isolado.mp3` | Comparador de áudio da Home — aba **Voz isolada** | **Mesmo trecho** passado pelo *Isolar vozes* (mesma duração!) |
-| `tela-inicio-escuro.png` | Galeria e palco da Home (tema escuro) | Print real da tela inicial do P4C no tema escuro |
-| `tela-inicio-claro.png` | Galeria (tema claro) | Print real da tela inicial do P4C no tema claro |
+| `audio-tratado.mp3` | Demonstração de áudio da Home, aba **Tratar áudio** | O mesmo trecho processado pelo tratamento de áudio, com a mesma duração |
+| `audio-isolado.mp3` | Demonstração de áudio da Home, aba **Isolar vozes** | O mesmo trecho processado pelo isolamento de vozes, com a mesma duração |
+| `tela-inicio-escuro.png` | Galeria e palco da Home (tema escuro) | Captura da tela inicial da P4C no tema escuro |
+| `tela-inicio-claro.png` | Galeria (tema claro) | Captura da tela inicial da P4C no tema claro |
 | `tela-ferramenta.png` | Seção Fluxo / Ferramentas | Print de uma ferramenta aberta com resultado pronto |
 | `tela-computador.png` | Seção Requisitos / Painel do PC | Print da aba *Seu computador* mostrando componentes em 1 clique |
 
 > **Passo final para ativar:** depois de colar seus arquivos nesta pasta, abra `site/media/manifest.json` no Bloco de Notas e troque `false` por `true` nos itens que você colocou (ex.: `"introVideo": true`, `"audioDemo": true`). Enquanto estiver `false`, o site exibe os visuais interativos integrados sem nenhum erro no navegador!
+
+Com `"audioDemo": false`, a seção de voz mostra as capturas e a finalidade de cada ferramenta. Ao ativar `audioDemo`, o player nativo usa o arquivo da aba selecionada. Utilize amostras com autorização para publicação.

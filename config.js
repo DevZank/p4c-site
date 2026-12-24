@@ -34,5 +34,11 @@ window.P4C_SITE_CONFIG = {
       ferramenta: "media/tela-ferramenta.png",
       computador: "media/tela-computador.png",
     },
+    toolShowcaseVideos: {
+      silencios: "media/tool-silencios.mp4",
+      cortes: "media/tool-cortes.mp4",
+      legendas: "media/tool-legendas.mp4",
+      audio: "media/tool-audio.mp4",
+    },
   },
 }
